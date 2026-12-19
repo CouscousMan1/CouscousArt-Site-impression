@@ -82,7 +82,7 @@ Le dossier est déjà initialisé en dépôt Git avec un premier commit prêt.
 Étape A — Publier le dépôt :
 1. Le dépôt s'ouvre dans GitHub Desktop. Clique sur « Publish repository »
    (ou Repository > Push / Publish repository).
-2. Vérifie le nom : `CouscousArt-Site-impression` (ou le nom que tu veux).
+2. Vérifie le nom : `CouscousArt-Site-impression` (nom actuel : CouscousArt-Site-impression).
    Assure-toi que la case « Keep this code private » est DÉCOCHÉE (GitHub
    Pages gratuit demande un dépôt public sur un compte gratuit).
 3. Clique sur « Publish repository ». Ton compte GitHub Desktop connecté
