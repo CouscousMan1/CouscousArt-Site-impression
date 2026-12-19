@@ -166,7 +166,10 @@ document.addEventListener('keydown', (e) => {
 /* ---------------- Chargement du catalogue (modifiable via Sveltia CMS) ---------------- */
 function cleanAssetPath(src) {
   if (!src) return src;
-  return String(src).replace(/\.\.\//g, '').replace(/^\//, '').replace(/^couscousart-shop\//, '');
+  const s = String(src).trim();
+  const idx = s.indexOf('assets/');
+  if (s.startsWith('/') && idx > -1) return s.slice(idx);
+  return s.replace(/^\.\.\//, '').replace(/^\//, '');
 }
 
 function normalizeProduct(p) {

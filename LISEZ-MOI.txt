@@ -44,7 +44,7 @@ Prix « à partir de » (taille S) par sculpture (ceux que tu as fixés) :
 --------------------------------------------------------------------
 Une fois le dépôt publié sur GitHub avec GitHub Pages, ton interface
 d'administration sera à l'adresse :
-    https://TON-PSEUDO.github.io/NOM-DU-DEPOT/admin/
+    https://couscousman1.github.io/CouscousArt-Site-impression/admin/
 (Lien direct aussi en bas du site : « Espace artiste (modifier les prix) ».)
 
 Comment te connecter à Sveltia CMS :
@@ -82,7 +82,7 @@ Le dossier est déjà initialisé en dépôt Git avec un premier commit prêt.
 Étape A — Publier le dépôt :
 1. Le dépôt s'ouvre dans GitHub Desktop. Clique sur « Publish repository »
    (ou Repository > Push / Publish repository).
-2. Vérifie le nom : `couscousart-shop` (ou le nom que tu veux).
+2. Vérifie le nom : `CouscousArt-Site-impression` (ou le nom que tu veux).
    Assure-toi que la case « Keep this code private » est DÉCOCHÉE (GitHub
    Pages gratuit demande un dépôt public sur un compte gratuit).
 3. Clique sur « Publish repository ». Ton compte GitHub Desktop connecté
@@ -90,14 +90,14 @@ Le dossier est déjà initialisé en dépôt Git avec un premier commit prêt.
 
 Étape B — Activer GitHub Pages (gratuit) :
 1. Sur la page GitHub du dépôt, va dans Settings > Pages (ou ouvre directement
-   https://github.com/TON-PSEUDO/NOM-DU-DEPOT/settings/pages).
+   https://github.com/CouscousMan1/CouscousArt-Site-impression/settings/pages).
 2. Sous « Build and deployment » -> Source : choisis « Deploy from a branch ».
 3. Sous Branch : choisis `main` et dossier `/(root)`, puis clique « Save ».
 4. Patiente 1 à 2 minutes : ton site est en ligne sur
-   `https://TON-PSEUDO.github.io/NOM-DU-DEPOT/` !
+   `https://couscousman1.github.io/CouscousArt-Site-impression/` !
 
 Ton portfolio `couscousman1.github.io` n'est PAS modifié du tout : ce site
-vit sur une adresse séparée `/couscousart-shop/` (ou `/NOM-DU-DEPOT/`).
+vit sur une adresse séparée `/CouscousArt-Site-impression/` (ou `/NOM-DU-DEPOT/`).
 
 
 5) ACTIVER LE DÉPÔT D'IMAGES ET FICHIERS PAR EMAIL (1 SEULE FOIS)

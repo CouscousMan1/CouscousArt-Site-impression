@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+site_url: https://couscousman1.github.io/CouscousArt-Site-impression/
+
 backend:
   name: github
-  repo: couscousman1/couscousart-shop
+  repo: CouscousMan1/CouscousArt-Site-impression
   branch: main
 
 media_folder: assets/img/uploads
-public_folder: /couscousart-shop/assets/img/uploads
+public_folder: /CouscousArt-Site-impression/assets/img/uploads
 
 collections:
   - name: boutique
