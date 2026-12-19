@@ -1291,6 +1291,7 @@ function setStatus(kind, html) {
 function cleanupPending() {
   if (!pending) return;
   clearTimeout(pending.stallTimer);
+  clearTimeout(pending.slowTimer);
   clearTimeout(pending.hardTimer);
   pending = null;
   submitBtn.disabled = false;
@@ -1389,17 +1390,21 @@ ideaForm.addEventListener('submit', (e) => {
     attachedCount: attached.length,
     lastFrameLoad: Date.now(),
     stallTimer: null,
+    slowTimer: null,
     hardTimer: null,
   };
+  pending.slowTimer = setTimeout(() => {
+    if (!pending) return;
+    setStatus('loading', '<div class="spinner"></div><div><strong>Toujours en cours d’envoi…</strong><br><span style="font-size:13px">Le service d’envoi gratuit peut prendre 1 à 2 minutes. C’est normal : ne clique pas une deuxième fois et ne ferme pas la page.</span></div>');
+  }, 15000);
   pending.hardTimer = setTimeout(() => {
     if (!pending) return;
     submitBtn.disabled = false;
     submitBtn.querySelector('span').textContent = 'RÉESSAYER L’ENVOI';
-    setStatus('warn', `<h3>Délai d’attente dépassé pour la confirmation réseau.</h3><p>Si c’est ton premier test sur cette adresse email, pense à valider l’email d’activation FormSubmit dans ta boîte Gmail. Sinon, envoie ton brief via l’un des boutons de secours ci-dessous (aucun texte n’a été effacé).</p>`);
-    $('#formFallback').hidden = true;
+    setStatus('warn', `<h3>Le serveur d’envoi gratuit n’a pas confirmé à temps (plus de 2 minutes).</h3><p>Si tu n’as pas encore cliqué sur le lien d’activation FormSubmit reçu dans ta boîte Gmail (${esc(CONFIG.email)}), fais-le puis revérifie ton dossier spam. Sinon leur serveur est momentanément saturé : réessaie une fois, ou envoie ton brief immédiatement avec les boutons de secours ci-dessous (ton texte et tes fichiers sont toujours là).</p>`);
     $('#formFallback').hidden = false;
     updateBriefLinks();
-  }, 70000);
+  }, 125000);
 
   // Soumission native multipart/form-data vers l'iframe cachée
   HTMLFormElement.prototype.submit.call(ideaForm);
