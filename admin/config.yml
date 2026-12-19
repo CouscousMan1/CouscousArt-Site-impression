@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: couscousman1/couscousart-shop
+  branch: main
+
+media_folder: assets/img/uploads
+public_folder: /couscousart-shop/assets/img/uploads
+
+collections:
+  - name: boutique
+    label: Boutique — Produits et prix
+    label_singular: Fiche boutique
+    files:
+      - name: catalogue
+        label: Sculptures, photos et tarifs
+        file: assets/data/catalogue.json
+        fields:
+          - name: products
+            label: Sculptures en vente
+            label_singular: Sculpture
+            widget: list
+            collapsed: true
+            summary: '{{name}} — S : {{price_s}} €'
+            fields:
+              - label: Nom de la sculpture
+                name: name
+                widget: string
+              - label: 'Identifiant technique (ne pas modifier : lie la vidéo 360° et la 3D)'
+                name: id
+                widget: string
+              - label: Catégorie
+                name: category
+                widget: select
+                options:
+                  - { label: Mascottes & créatures, value: mascottes }
+                  - { label: Bustes & portraits, value: bustes }
+                  - { label: Figurines, value: figurines }
+              - label: Prix taille S — « à partir de » (15 à 30 €)
+                name: price_s
+                widget: number
+                value_type: int
+                min: 1
+              - label: Prix taille M (35 à 45 €)
+                name: price_m
+                widget: number
+                value_type: int
+                min: 1
+              - label: Prix taille L (50 à 70 €)
+                name: price_l
+                widget: number
+                value_type: int
+                min: 1
+              - label: Prix taille XL — 30 à 35 cm (75 à 85 €)
+                name: price_xl
+                widget: number
+                value_type: int
+                min: 1
+              - label: Étiquette rouge en haut (ex. PRIX DOUX)
+                name: badge
+                widget: string
+              - label: Sous-titre de catégorie
+                name: catLabel
+                widget: string
+              - label: Pastille jaune de niveau de détail
+                name: detailLabel
+                widget: string
+              - label: Description vendeuse
+                name: pitch
+                widget: text
+              - label: Crédit ou mention fan art (facultatif)
+                name: credit
+                widget: string
+                required: false
+              - label: Points forts (pastilles)
+                name: specs
+                widget: list
+                field:
+                  label: Point fort
+                  name: point
+                  widget: string
+              - label: Photos de la galerie (modifiables, ajout d'images possible)
+                name: photos
+                widget: list
+                collapsed: true
+                fields:
+                  - label: Photo
+                    name: src
+                    widget: image
+                  - label: Légende
+                    name: caption
+                    widget: string
+              - label: 'Vidéo 360° MP4 (ne pas modifier sauf nouvelle vidéo)'
+                name: video
+                widget: string
+              - label: 'Modèle 3D .glb (ne pas modifier)'
+                name: glb
+                widget: string
+              - label: 'Image poster (aperçu avant lecture)'
+                name: poster
+                widget: string
+              - label: 'Couleur de fond de la carte (hex, ex. #FFEAD0)'
+                name: bg
+                widget: string

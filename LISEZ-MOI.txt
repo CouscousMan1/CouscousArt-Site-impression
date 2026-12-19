@@ -1,0 +1,123 @@
+====================================================================
+  COUSCOUSART TV — SITE 3D + SVELTIA CMS (MODIFICATION DES PRIX EN LIGNE)
+  Créé pour Jérémy Haddad (alias CouscousArt) — Marseille
+====================================================================
+
+1) OUVRIR LE SITE SUR TON PC
+--------------------------------------------------------------------
+Double-clique sur LANCER_LE_SITE.bat dans ce dossier.
+Le site s'ouvre sur http://localhost:8080 (ou le port libre suivant).
+Pour l'arrêter : ferme la fenêtre noire du serveur.
+
+
+2) GRILLE DE PRIX & TAILLES ACTUELLE
+--------------------------------------------------------------------
+Tailles dans la boutique (non peint) :
+• Taille S : entre 15 et 30 € (c'est le prix « à partir de » affiché par défaut)
+• Taille M : entre 35 et 45 €
+• Taille L : entre 50 et 70 €
+• Taille XL (30 à 35 cm) : entre 75 et 85 €
+• Taille Sur mesure : affiche « Voir devis » (et écrit « Sur devis » dans le
+  panier et le mail, jamais 0 € !).
+
+Prix « à partir de » (taille S) par sculpture (ceux que tu as fixés) :
+• Nain mousquetaire : 15 €
+• King : 18 €
+• Kurama : 18 €
+• Masque de pierre : 20 €
+• Chopper : 23 €
+• Bonhomme Fluo : 25 €
+• Eminem : 30 €
+• Jejew (autoportrait) : 30 €
+• Alignés sur les mêmes niveaux pour compléter : Hercule (portrait de chien)
+  30 €, Luma 15 €, Caine 20 €, Ati 25 €.
+• Pour chaque pièce, les prix M, L et XL varient proportionnellement à son
+  prix de base S dans tes fourchettes (M 35–45, L 50–70, XL 75–85).
+• Peinture en option : Apprêté (+10 € indicatifs), Peint main (+25 € indicatifs).
+• Sculpt sur mesure : toujours « Sur devis » selon temps de travail, taille,
+  complexité des détails et finition (juste imprimé non peint ou aussi peint).
+• Envoi : le prix de l'envoi dépend de la taille et du poids et est pris en
+  compte dans le devis.
+
+
+3) SVELTIA CMS — MODIFIER TES PRIX ET TES FICHES SANS TOUCHER AU CODE
+--------------------------------------------------------------------
+Une fois le dépôt publié sur GitHub avec GitHub Pages, ton interface
+d'administration sera à l'adresse :
+    https://TON-PSEUDO.github.io/NOM-DU-DEPOT/admin/
+(Lien direct aussi en bas du site : « Espace artiste (modifier les prix) ».)
+
+Comment te connecter à Sveltia CMS :
+1. Ouvre l'adresse /admin/ ci-dessus.
+2. Clique sur « Se connecter avec un jeton d'accès » (Sign In with Token) —
+   c'est la méthode la plus simple, sans créer d'application OAuth ni serveur.
+3. Dans la fenêtre de Sveltia, clique sur le lien GitHub proposé pour générer
+   un token avec les bonnes permissions pré-cochées :
+   - Si tu crées un token « Fine-grained » : choisis le dépôt du site et coche
+     permission « Contents » = Read and write (Metadata est coché tout seul).
+   - Si tu crées un token « Classic » : coche simplement la case `repo`.
+4. Copie le token généré par GitHub et colle-le dans la fenêtre de Sveltia.
+   Il est gardé dans le navigateur de ce PC pour tes prochaines visites.
+
+Ce que tu peux modifier dans Sveltia :
+• Menu « Boutique — Produits et prix » -> « Sculptures, photos et tarifs » :
+  - le prix S (« à partir de »), M, L et XL de chaque sculpture (4 cases simples) ;
+  - le nom, le badge rouge, la pastille de détail, la description vendeuse ;
+  - les photos de chaque galerie (tu peux ajouter tes propres photos avec le
+    bouton image, elles sont uploadées automatiquement sur GitHub) ;
+  - l'ordre des produits (glisser-déposer les fiches), en ajouter ou en retirer.
+• Clique sur « Publier » / « Enregistrer » en haut à droite : Sveltia envoie la
+  modification sur GitHub et GitHub Pages met à jour le site tout seul
+  en 30 à 90 secondes (pense à rafraîchir la page du site avec Ctrl+F5).
+
+Fichier de données modifié par le CMS : `assets/data/catalogue.json`.
+Le site le lit automatiquement à chaque chargement (si le fichier est absent,
+il utilise `assets/js/products.js` en secours).
+
+
+4) PUBLIER SUR GITHUB AVEC GITHUB DESKTOP
+--------------------------------------------------------------------
+Le dossier est déjà initialisé en dépôt Git avec un premier commit prêt.
+
+Étape A — Publier le dépôt :
+1. Le dépôt s'ouvre dans GitHub Desktop. Clique sur « Publish repository »
+   (ou Repository > Push / Publish repository).
+2. Vérifie le nom : `couscousart-shop` (ou le nom que tu veux).
+   Assure-toi que la case « Keep this code private » est DÉCOCHÉE (GitHub
+   Pages gratuit demande un dépôt public sur un compte gratuit).
+3. Clique sur « Publish repository ». Ton compte GitHub Desktop connecté
+   (`couscousman1`) crée le dépôt sur GitHub.
+
+Étape B — Activer GitHub Pages (gratuit) :
+1. Sur la page GitHub du dépôt, va dans Settings > Pages (ou ouvre directement
+   https://github.com/TON-PSEUDO/NOM-DU-DEPOT/settings/pages).
+2. Sous « Build and deployment » -> Source : choisis « Deploy from a branch ».
+3. Sous Branch : choisis `main` et dossier `/(root)`, puis clique « Save ».
+4. Patiente 1 à 2 minutes : ton site est en ligne sur
+   `https://TON-PSEUDO.github.io/NOM-DU-DEPOT/` !
+
+Ton portfolio `couscousman1.github.io` n'est PAS modifié du tout : ce site
+vit sur une adresse séparée `/couscousart-shop/` (ou `/NOM-DU-DEPOT/`).
+
+
+5) ACTIVER LE DÉPÔT D'IMAGES ET FICHIERS PAR EMAIL (1 SEULE FOIS)
+--------------------------------------------------------------------
+Le formulaire envoie directement les messages et pièces jointes (jusqu'à
+10 Mo au total) vers jerem.haddad24@gmail.com via FormSubmit :
+
+1. Depuis l'adresse en ligne du site (ou localhost), envoie un message test
+   avec une petite image.
+2. Regarde ta boîte Gmail jerem.haddad24@gmail.com (et le dossier SPAM) :
+   un email de FormSubmit te demande d'activer le formulaire.
+3. Clique sur le bouton d'activation une seule fois.
+4. Les demandes suivantes arrivent directement avec les pièces jointes.
+
+• Fichiers de plus de 10 Mo : le site met ce qui rentre en pièce jointe email,
+  et marque les gros fichiers « Via ton lien » en obligeant le visiteur à
+  coller un lien SwissTransfer / WeTransfer / Drive. Rien ne se perd.
+• Type de projet : liste complète restaurée (Impression 3D, Sculpture 3D sur
+  mesure, Portrait/animal d'après photos, Pièce de la boutique, Mascotte et
+  « Autre idée folle »).
+
+Contacts : email, Instagram @couscousart, LinkedIn, portfolio, Marseille.
+Aucun numéro de téléphone et aucune adresse postale personnelle sur le site.

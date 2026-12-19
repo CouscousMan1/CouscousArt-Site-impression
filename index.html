@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CouscousArt — Impression 3D &amp; Sculpture digitale sur mesure à Marseille | Jérémy Haddad</title>
+  <meta name="description" content="Sculpture 3D sur mesure, impression 3D haute précision et peinture à la main à Marseille. Figurines, mascottes, portraits d'après photos. Envoie ton idée ou tes fichiers : devis gratuit sous 24–48h.">
+  <meta name="author" content="Jérémy Haddad — CouscousArt">
+  <meta name="theme-color" content="#FF3B2D">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="CouscousArt TV — Du pixel à l'objet : sculpture & impression 3D">
+  <meta property="og:description" content="Ta sculpture 3D, ta mascotte, ton portrait : sculpté, imprimé et peint à la main à Marseille. Envoie ton idée, devis gratuit !">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="assets/fonts/font-1-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "CouscousArt — Jérémy Haddad",
+    "description": "Création de sculptures digitales 3D, impression 3D sur mesure et peinture à la main.",
+    "email": "jerem.haddad24@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Marseille", "addressRegion": "Bouches-du-Rhône", "addressCountry": "FR" },
+    "areaServed": ["Marseille", "Aix-en-Provence", "France"],
+    "founder": { "@type": "Person", "name": "Jérémy Haddad", "jobTitle": "Sculpteur digital & artiste 2D/3D" },
+    "sameAs": [
+      "https://www.instagram.com/couscousart/",
+      "https://www.linkedin.com/in/jeremy-haddad-42745735b/",
+      "https://couscousman1.github.io/"
+    ]
+  }
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js",
+      "three/addons/": "./vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3.5h3l2.7 12h10.3l2-8.5H6.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4.5v15M17 4.5v15"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4.5L6 9H2.5v6H6l5 4.5z"/><path d="M15 8.5a5 5 0 010 7M18.5 5a9.5 9.5 0 010 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 4.5L6 9H2.5v6H6l5 4.5zM16 9l6 6M22 9l-6 6"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3.5M6.5 9L12 3.5 17.5 9"/><path d="M3.5 15v5h17v-5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 5.5l9 7 9-7"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5V17M7.5 7.3v.1M11.5 17v-3.8c0-1.5 1-2.7 2.5-2.7s2.5 1.2 2.5 2.7V17"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.5 2.5 3.8 5.7 3.8 9.2s-1.3 6.7-3.8 9.2c-2.5-2.5-3.8-5.7-3.8-9.2S9.5 5.3 12 2.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.3 7-11.5a7 7 0 10-14 0c0 5.2 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5V16M6.5 10.5L12 16l5.5-5.5"/><path d="M3.5 20h17"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 11-2.6-6.1"/><path d="M20.5 3.5v5h-5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 5l1.5-2h5L16 5h4.5v15h-17V5z"/><circle cx="12" cy="12.5" r="3.8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  </svg>
+
+  <!-- BANDEAU DÉFILANT TV -->
+  <div class="ticker" aria-label="Les plus du studio">
+    <div class="ticker-track">
+      <span>★ IMPRESSION 3D SUR MESURE</span><span>✦ SCULPTURE DIGITALE 3D</span><span>★ PEINTURE À LA MAIN</span><span>✦ FAIT À MARSEILLE</span><span>★ DEVIS GRATUIT SOUS 24–48H</span><span>✦ DÉPÔT D'IMAGES, CONCEPTS &amp; FICHIERS 3D</span>
+      <span aria-hidden="true">★ IMPRESSION 3D SUR MESURE</span><span aria-hidden="true">✦ SCULPTURE DIGITALE 3D</span><span aria-hidden="true">★ PEINTURE À LA MAIN</span><span aria-hidden="true">✦ FAIT À MARSEILLE</span><span aria-hidden="true">★ DEVIS GRATUIT SOUS 24–48H</span><span aria-hidden="true">✦ DÉPÔT D'IMAGES, CONCEPTS &amp; FICHIERS 3D</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="CouscousArt — retour en haut">
+        <span class="brand-tv"><svg><use href="#i-cube"/></svg></span>
+        <span class="brand-text">COUSCOUS<em>ART</em><small>SCULPT &amp; PRINT TV</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+        <a href="#pub">La Pub</a>
+        <a href="#boutique">Boutique 360°</a>
+        <a href="#services">Sur mesure</a>
+        <a href="#preuves">Coulisses</a>
+        <a href="#depot" class="nav-cta">Déposer mon idée</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="sound-pill-btn" id="soundToggle" aria-pressed="false" title="Activer le son du site (voix off de la pub, musique et effets)">
+          <svg><use href="#i-mute"/></svg><span id="soundBtnLabel">SON OFF</span>
+        </button>
+        <button type="button" class="cart-btn" id="cartOpenBtn" aria-label="Ouvrir mon panier de devis">
+          <svg><use href="#i-cart"/></svg>
+          <span class="cart-label">Mon devis</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- HERO / PUB TV -->
+    <section class="hero" id="pub">
+      <div class="hero-rays" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="live-pill"><span class="live-dot"></span> EN DIRECT DE MARSEILLE <span class="channel-tag">CH 03</span></div>
+          <h1 class="hero-title">
+            <span class="line-top">TON IDÉE</span>
+            <span class="line-mid">SORT DE</span>
+            <span class="line-bottom">L'ÉCRAN.</span>
+          </h1>
+          <p class="hero-lead">Je la <strong>sculpte en 3D</strong>, je l'<strong>imprime pièce par pièce</strong> et je la <strong>peins à la main</strong>. Figurines, mascottes, bustes d'après photos, prototypes : tu imagines, CouscousArt le fabrique.</p>
+
+          <div class="hero-ctas">
+            <a href="#depot" class="btn btn-red btn-xl" data-prefill-type="sculpture">
+              <svg><use href="#i-zap"/></svg> J'ENVOIE MON IDÉE
+            </a>
+            <a href="#boutique" class="btn btn-yellow btn-xl">
+              <svg><use href="#i-rotate"/></svg> VOIR LES 360° QUI TOURNENT
+            </a>
+          </div>
+
+          <ul class="hero-proofs">
+            <li><svg><use href="#i-check"/></svg> Devis gratuit &amp; sans engagement</li>
+            <li><svg><use href="#i-check"/></svg> Validation avant impression</li>
+            <li><svg><use href="#i-check"/></svg> Images, croquis ou fichiers .STL / .OBJ / .3MF</li>
+          </ul>
+
+        </div>
+
+        <div class="tv-wrap">
+          <div class="starburst starburst-hero" aria-hidden="true"><span>ÇA<br>TOURNE<br>360° !</span></div>
+          <div class="tv-set">
+            <div class="tv-topbar">
+              <span class="tv-channel" id="tvChannelLabel">CH 01 • SPOT PUBLICITAIRE</span>
+              <span class="tv-rec"><span class="rec-dot"></span> <span id="tvStatusLabel">À L'ANTENNE</span></span>
+            </div>
+            <div class="tv-screen" id="tvScreen">
+              <video id="tvPlayer" src="assets/video/pub-couscousart-tv.mp4" poster="assets/img/tv-poster.webp" loop playsinline preload="metadata"></video>
+              <div class="tv-lower-third" id="tvLowerThird">
+                <span class="tv-lt-kicker" id="tvLtKicker">PUB • COUSCOUSART</span>
+                <strong id="tvLtTitle">Du trait au volume, jusqu'à l'objet.</strong>
+              </div>
+              <div class="tv-static" id="tvStatic" aria-hidden="true"></div>
+              <div class="tv-scanlines" aria-hidden="true"></div>
+              <button type="button" class="tv-sound-cta" id="tvSoundBigBtn" title="Lancer la pub avec voix off et musique">
+                <svg><use href="#i-sound"/></svg> <span id="tvSoundBigLabel">ÉCOUTER LA PUB AVEC LE SON</span>
+              </button>
+            </div>
+            <div class="tv-controls">
+              <div class="tv-zap-group">
+                <button type="button" class="tv-btn" id="tvPrev" aria-label="Chaîne précédente">◀ ZAPPER</button>
+                <button type="button" class="tv-btn tv-btn-play" id="tvPlayBtn" aria-label="Lire ou mettre en pause">
+                  <svg><use href="#i-play"/></svg>
+                </button>
+                <button type="button" class="tv-btn" id="tvNext" aria-label="Chaîne suivante">ZAPPER ▶</button>
+              </div>
+              <div class="tv-zap-group">
+                <button type="button" class="tv-btn" id="tvMuteBtn" aria-label="Activer ou couper le son de l'écran TV">
+                  <svg><use href="#i-mute"/></svg> <span id="tvMuteLabel">SON OFF</span>
+                </button>
+                <button type="button" class="tv-btn tv-btn-accent" id="tvOpen3D" title="Tourner cette sculpture à la main en 3D">
+                  <svg><use href="#i-cube"/></svg> 3D MANUEL
+                </button>
+              </div>
+            </div>
+            <div class="tv-brandplate">COUSCOUSART • CHAÎNE 3D • ZAPPEZ AVEC LES BOUTONS DE LA TÉLÉCOMMANDE</div>
+          </div>
+          <div class="barcode-card" aria-hidden="true">
+            <div class="barcode-lines"></div>
+            <span>ARTISAN 3D • MARSEILLE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 OFFRES -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker kicker-blue">★ LES 3 OFFRES QUI CARTONNENT ★</span>
+          <h2>UNE IDÉE DANS LA TÊTE ?<br><span>ON LA REND SOLIDE.</span></h2>
+          <p>Trois façons de commander, un seul interlocuteur : Jérémy, de la première ligne de sculpt au dernier coup de pinceau.</p>
+        </div>
+
+        <div class="offers-grid">
+          <article class="offer-card offer-print">
+            <div class="offer-tag">OFFRE N°1</div>
+            <div class="offer-icon"><svg><use href="#i-cube"/></svg></div>
+            <h3>IMPRESSION 3D SUR MESURE</h3>
+            <p class="offer-price">À partir de <strong>15 €</strong>*</p>
+            <p>Tu as un fichier 3D (<code>.stl</code>, <code>.obj</code>, <code>.3mf</code>) ? Je l'imprime proprement, en grand ou en petit. Tu n'as qu'une image ou un objet en tête ? Je m'occupe aussi de la création du modèle.</p>
+            <ul>
+              <li>Préparation &amp; découpe en pièces pour impression</li>
+              <li>Retrait des supports &amp; nettoyage soigné</li>
+              <li>Apprêt anti-couches en option</li>
+            </ul>
+            <a href="#depot" class="btn btn-dark btn-block" data-prefill-type="impression" data-prefill-budget="50-100">J'ENVOIE MON FICHIER 3D <svg><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="offer-card offer-sculpt featured-offer">
+            <div class="offer-tag">★ LA PLUS DEMANDÉE ★</div>
+            <div class="offer-icon"><svg><use href="#i-spark"/></svg></div>
+            <h3>SCULPTURE DIGITALE 3D SUR MESURE</h3>
+            <p class="offer-price"><strong class="offer-devis-word">Sur devis</strong></p>
+            <p>Le tarif d'un sculpt sur mesure n'est pas un prix unique : il se calcule selon ton projet précis, pour que tu ne paies pas pour du vide.</p>
+            <ul>
+              <li><strong>Temps de travail</strong> de sculpture nécessaire</li>
+              <li><strong>Taille</strong> de la pièce et <strong>complexité des détails</strong> (visages, poils, textures…)</li>
+              <li><strong>Finition choisie</strong> : juste imprimée non peinte, fichier 3D seul, ou aussi peinte à la main</li>
+            </ul>
+            <a href="#depot" class="btn btn-red btn-block" data-prefill-type="sculpture" data-prefill-budget="100-250">JE FAIS SCULPTER MON IDÉE <svg><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="offer-card offer-paint">
+            <div class="offer-tag">FINITION COLLECTION</div>
+            <div class="offer-icon"><svg><use href="#i-check"/></svg></div>
+            <h3>PEINTURE &amp; PORTRAIT D'APRÈS PHOTOS</h3>
+            <p class="offer-price">+25 €* <small>(supplément peinture main)</small></p>
+            <p>Apprêt mastic en aérosol, lissage des strates, couleurs posées à la main et vernis de protection. Et pour un portrait de proche ou un animal disparu : sculpt réaliste à partir de tes photos.</p>
+            <ul>
+              <li>Rendu mat, satiné ou brillant au choix</li>
+              <li>Reproduction des couleurs de référence</li>
+              <li>Petites séries &amp; cadeaux sur demande</li>
+            </ul>
+            <a href="#portrait-service" class="btn btn-dark btn-block">VOIR LE PORTRAIT SUR MESURE <svg><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+        <p class="price-note"><strong>Grille des tailles boutique (non peint) :</strong> S entre 15 et 30 €, M entre 35 et 45 €, L entre 50 et 70 €, XL (30 à 35 cm) entre 75 et 85 €, et taille <strong>Sur mesure : voir devis</strong>. Chaque modèle varie à l'intérieur de ces fourchettes selon son travail et ses détails ; la peinture à la main est un supplément indicatif (+10 € apprêté, +25 € peint main). Pour un sculpt créé sur mesure, le tarif dépend du temps de travail, de la taille, de la complexité des détails et de la finition (juste imprimé non peint, ou aussi peint). <strong>Le prix de l'envoi dépend de la taille et du poids du colis et sera pris en compte dans le devis.</strong></p>
+      </div>
+    </section>
+
+    <!-- BOUTIQUE 360 -->
+    <section class="section shop-section" id="boutique">
+      <div class="container">
+        <div class="section-head shop-head">
+          <div>
+            <span class="kicker kicker-red">● LE RAYON 360° AUTOMATIQUE</span>
+            <h2>LA BOUTIQUE QUI<br><span>TOURNE DEVANT TOI.</span></h2>
+            <p>Les turns 360° tournent automatiquement devant toi. Choisis ta taille : <strong>S (15 à 30 €)</strong>, <strong>M (35 à 45 €)</strong>, <strong>L (50 à 70 €)</strong>, <strong>XL — 30 à 35 cm (75 à 85 €)</strong> ou <strong>Sur mesure (voir devis)</strong>. Les prix de chaque taille varient selon le modèle et son niveau de détail !</p>
+          </div>
+          <div class="shop-controls-box">
+            <div class="live-turn-meter"><span class="live-dot"></span> <span id="liveTurnCount">0</span> turn(s) en rotation devant toi</div>
+            <button type="button" class="btn btn-dark btn-sm" id="globalTurnToggle" aria-pressed="true">
+              <svg><use href="#i-pause"/></svg> <span id="globalTurnLabel">Mettre les turns en pause</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filtrer les créations">
+            <button type="button" class="pill active" data-filter="all" aria-pressed="true">Tout voir</button>
+            <button type="button" class="pill" data-filter="mascottes" aria-pressed="false">Mascottes &amp; créatures</button>
+            <button type="button" class="pill" data-filter="bustes" aria-pressed="false">Bustes &amp; portraits</button>
+            <button type="button" class="pill" data-filter="figurines" aria-pressed="false">Figurines</button>
+          </div>
+          <label class="sort-label">Trier :
+            <select id="sortSelect">
+              <option value="featured">Sélection TV</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="name">Nom (A → Z)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+        <div class="shop-bottom-cta">
+          <p><strong>Tu ne trouves pas ton bonheur dans le rayon ?</strong> C'est normal : les plus belles pièces sont celles qu'on n'a jamais vues.</p>
+          <a href="#depot" class="btn btn-red btn-lg" data-prefill-type="sculpture">DEMANDER UNE CRÉATION UNIQUE <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTRAIT SERVICE FEATURE -->
+    <section class="section portrait-section" id="portrait-service">
+      <div class="container portrait-grid">
+        <div class="portrait-photos">
+          <figure class="photo-frame main-photo">
+            <img src="assets/img/portrait/front.webp" alt="Buste portrait sculpté en 3D d'après des photos de référence, vue de face" loading="lazy">
+            <figcaption>Sculpt réaliste d'après photos de référence</figcaption>
+          </figure>
+          <div class="photo-mini-row">
+            <img src="assets/img/portrait/three-quarter.webp" alt="Portrait sculpté vu de trois quarts" loading="lazy">
+            <img src="assets/img/portrait/profile.webp" alt="Portrait sculpté de profil" loading="lazy">
+          </div>
+          <div class="sticker-note">Commande réelle :<br>portrait d'un père<br>d'après souvenirs en photos.</div>
+        </div>
+        <div class="portrait-copy">
+          <span class="kicker kicker-mint">♥ LE CADEAU QUI NE RESSEMBLE À AUCUN AUTRE</span>
+          <h2>TES PROCHES.<br>TON CHIEN.<br><span>TON VISAGE.</span></h2>
+          <p class="big-copy">Une statue à l'image d'un père, d'une grand-mère, d'un compagnon à quatre pattes ou de ta propre tête. Envoie plusieurs photos sous différents angles, et je traduis la ressemblance en volume.</p>
+          <p>Pourquoi ça marche ? Parce que je travaille autant l'anatomie que le caractère : les rides, le pli du sourire, la coupe de cheveux, le bonnet préféré. Chaque sculpture est sculptée numériquement, puis peut être imprimée et peinte à la main.</p>
+          <div class="mini-steps">
+            <div><strong>1. Photos</strong><span>3 à 6 photos nettes sous différents angles</span></div>
+            <div><strong>2. Sculpt</strong><span>Aperçus rendus pour valider la ressemblance</span></div>
+            <div><strong>3. Objet</strong><span>Fichier 3D ou buste imprimé &amp; peint main</span></div>
+          </div>
+          <a href="#depot" class="btn btn-red btn-xl" data-prefill-type="portrait" data-prefill-budget="100-250" data-prefill-msg="Bonjour Jérémy, j'aimerais un portrait / buste sculpté d'après des photos. Voici mes premières références en pièce jointe :">JE DEMANDE UN PORTRAIT 3D <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREUVES / COULISSES -->
+    <section class="section proofs-section" id="preuves">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker kicker-yellow">★ PAS DE TRUCAGE : QUE DU VRAI OBJET ★</span>
+          <h2>DE L'IMPRIMANTE<br><span>JUSQU'EN VITRINE.</span></h2>
+          <p>Ce ne sont pas que des rendus d'ordinateur : voici les vraies pièces imprimées, apprêtées, peintes à la main et exposées.</p>
+        </div>
+
+        <div class="proof-feature">
+          <div class="proof-video-box">
+            <div class="tv-topbar"><span>KURAMA STUDIO — TURN GLACÉ OFFICIEL</span><span class="tv-rec">360°</span></div>
+            <video src="assets/video/kurama-turntable-original.mp4" poster="assets/img/kurama/figurine-trois-quarts.webp" muted loop playsinline preload="none" data-autovideo controls></video>
+          </div>
+          <div class="proof-feature-copy">
+            <span class="proof-stamp">EXPOSÉ CHEZ LE PRO !</span>
+            <h3>Sculpté hommage pour Kurama Japanese Food.</h3>
+            <p>« Kurama, c'est l'enseigne de sushi et de matcha à La Valentine où j'aime aller boire mon Haruno et manger mes onigiris. J'ai sculpté son renard à neuf queues : un premier test en filament multicolore pour vérifier les volumes, puis la version finale orange et blanc. »</p>
+            <p class="proof-highlight">Résultat : le renard a rejoint le comptoir du restaurant, entouré de baies rouges et de lumières.</p>
+            <div class="proof-thumbs">
+              <img src="assets/img/kurama-orange-1.webp" alt="Figurine Kurama orange et blanc peinte à la main" loading="lazy">
+              <img src="assets/img/kurama-resto-1.webp" alt="Petit renard Kurama posé sur le comptoir du restaurant Kurama" loading="lazy">
+              <img src="assets/img/kurama-resto-enseigne.webp" alt="Enseigne Kurama Japanese Food à La Valentine, Marseille" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="step-num">ÉTAPE 1</span>
+            <img src="assets/img/bonhomme/logo.webp" alt="Logo d'origine du Bonhomme Fluo" loading="lazy">
+            <h3>L'IDÉE / LE LOGO</h3>
+            <p>Un croquis, un logo d'entreprise, une photo ou un concept gribouillé : tout bon objet commence par une intention claire.</p>
+          </article>
+          <article class="process-step">
+            <span class="step-num">ÉTAPE 2</span>
+            <img src="assets/img/bonhomme/turnaround.webp" alt="Sculpt 3D en quatre vues du Bonhomme Fluo" loading="lazy">
+            <h3>LE SCULPT 3D</h3>
+            <p>Modélisation et sculpt numérique complet, proportions ajustées pour tenir debout et s'imprimer sans casse.</p>
+          </article>
+          <article class="process-step">
+            <span class="step-num">ÉTAPE 3</span>
+            <img src="assets/img/bmo-hd.webp" alt="Préparation en pièces sur le plateau et figurine BMO peinte" loading="lazy">
+            <h3>L'IMPRESSION PAR PIÈCES</h3>
+            <p>Découpe intelligente en sous-ensembles, orientations propres, assemblage solide. Les gros formats sont bienvenus !</p>
+          </article>
+          <article class="process-step">
+            <span class="step-num">ÉTAPE 4</span>
+            <img src="assets/img/eminem/painted.webp" alt="Buste imprimé brut puis buste peint à la main" loading="lazy">
+            <h3>APPRÊT &amp; PEINTURE</h3>
+            <p>Mastic en spray pour effacer les strates, peinture posée à la main, détails aux pinceaux et finition protectrice.</p>
+          </article>
+        </div>
+
+        <div class="gallery-strip-title">
+          <h3>PLUS DE RÉALISATIONS EN VRAI :</h3>
+          <p>Clique sur une photo pour l'agrandir.</p>
+        </div>
+        <div class="photo-gallery" id="proofGallery">
+          <button type="button" class="gallery-item" data-full="assets/img/masque-print-duo.webp" data-caption="Masques de pierre imprimés en 3D, prêts pour la déco ou le cosplay">
+            <img src="assets/img/masque-print-duo.webp" alt="Deux masques de pierre imprimés en 3D" loading="lazy"><span>Masques imprimés</span>
+          </button>
+          <button type="button" class="gallery-item" data-full="assets/img/hercule/painted.webp" data-caption="Portrait sculpté du chien Hercule, peint en noir et feu à la main">
+            <img src="assets/img/hercule/painted.webp" alt="Buste de chien Hercule peint" loading="lazy"><span>Portrait de chien</span>
+          </button>
+          <button type="button" class="gallery-item" data-full="assets/img/alien-print.webp" data-caption="Figurine extra-terrestre imprimée, visière métallisée dorée">
+            <img src="assets/img/alien-print.webp" alt="Figurine alien blanche à visière dorée" loading="lazy"><span>Figurine visière or</span>
+          </button>
+          <button type="button" class="gallery-item" data-full="assets/img/creature-green-1.webp" data-caption="Créature sculptée, impression en filament multicolore brillant">
+            <img src="assets/img/creature-green-1.webp" alt="Créature imprimée en filament vert, turquoise et rouge" loading="lazy"><span>Filament magique</span>
+          </button>
+          <button type="button" class="gallery-item" data-full="assets/img/wolf-rainbow-1.webp" data-caption="Grande figurine anthropomorphe imprimée en grand format">
+            <img src="assets/img/wolf-rainbow-1.webp" alt="Grande figurine loup en filament arc-en-ciel" loading="lazy"><span>Grand format</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÉPÔT DE FICHIERS & IDÉES -->
+    <section class="section depot-section" id="depot">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker kicker-yellow">★ DÉPÔT DIRECT — AUCUNE INSCRIPTION ★</span>
+          <h2>ENVOIE-MOI TON IDÉE,<br><span>REÇUE 5 SUR 5 !</span></h2>
+          <p>Glisse tes images, croquis, concepts, PDF ou fichiers 3D ci-dessous. Ton message et tes pièces jointes arrivent directement sur ma boîte mail de sculpteur.</p>
+        </div>
+
+        <div class="depot-grid">
+          <form id="ideaForm" class="idea-form" method="POST" enctype="multipart/form-data" target="formsubmitFrame" novalidate>
+            <input type="hidden" name="_subject" id="formSubject" value="Nouvelle idée 3D — CouscousArt">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="panier_selection" id="cartFieldInput" value="">
+            <div class="hp-field" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+            <div id="nativeFileInputs"></div>
+
+            <!-- Panier joint -->
+            <div class="cart-attach-box" id="formCartBox" hidden>
+              <div class="cart-attach-head">
+                <strong><svg><use href="#i-cart"/></svg> Ta sélection boutique jointe à ce message</strong>
+                <button type="button" class="link-btn" id="formClearCartBtn">Retirer du message</button>
+              </div>
+              <ul id="formCartList"></ul>
+              <div class="cart-attach-total" id="formCartTotal"></div>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field">Ton prénom / nom ou pseudo *
+                <input type="text" name="nom" id="fNom" required placeholder="Ex. : Alex Dupont" autocomplete="name">
+              </label>
+              <label class="field">Ton email (pour recevoir le devis) *
+                <input type="email" name="email" id="fEmail" required placeholder="ton.email@exemple.fr" autocomplete="email">
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field">Type de projet *
+                <select name="type_projet" id="fType" required>
+                  <option value="">— Choisis ton aventure —</option>
+                  <option value="impression">Impression 3D (j'ai un fichier 3D)</option>
+                  <option value="sculpture">Sculpture 3D sur mesure à partir de mes idées/images</option>
+                  <option value="portrait">Portrait / animal sculpté d'après photos</option>
+                  <option value="figurine">Commander une pièce de la boutique</option>
+                  <option value="mascotte">Mascotte / personnage pour mon entreprise ou marque</option>
+                  <option value="autre">Autre idée folle</option>
+                </select>
+              </label>
+              <label class="field">Ton pseudo Instagram (optionnel)
+                <input type="text" name="instagram" placeholder="@tonpseudo (pratique pour échanger)" autocomplete="off">
+              </label>
+            </div>
+
+            <div class="form-row-3">
+              <label class="field">Budget envisagé
+                <select name="budget" id="fBudget">
+                  <option value="A définir avec Jérémy">Je ne sais pas encore (à conseiller)</option>
+                  <option value="Moins de 50 €">Moins de 50 €</option>
+                  <option value="50 à 100 €">50 à 100 €</option>
+                  <option value="100 à 250 €">100 à 250 €</option>
+                  <option value="250 à 500 €">250 à 500 €</option>
+                  <option value="Plus de 500 € / petite série">Plus de 500 € / petite série</option>
+                </select>
+              </label>
+              <label class="field">Taille ou quantité
+                <input type="text" name="taille_quantite" placeholder="Ex. : 15 cm / 3 pièces">
+              </label>
+              <label class="field">Pour quand ?
+                <input type="text" name="delai_souhaite" placeholder="Ex. : avant un anniversaire le…">
+              </label>
+            </div>
+            <p class="form-price-hint">Le prix d'un sculpt dépend du temps de travail, de la taille, de la complexité des détails et de la finition (juste imprimé non peint, ou aussi peint). <strong>Le prix de l'envoi dépend de la taille et du poids et sera pris en compte dans le devis gratuit.</strong></p>
+
+            <!-- DROPZONE -->
+            <div class="dropzone" id="dropZone" tabindex="0" role="button" aria-label="Déposer ou sélectionner des fichiers">
+              <input type="file" id="fileInput" multiple aria-hidden="true" tabindex="-1">
+              <div class="dz-icon"><svg><use href="#i-upload"/></svg></div>
+              <strong>GLISSE TES FICHIERS ICI OU CLIQUE POUR CHOISIR</strong>
+              <p>Images (JPG, PNG, WEBP), croquis, PDF, ZIP, ou modèles 3D (.STL, .OBJ, .3MF, .BLEND, .FBX…) — jusqu'à 15 fichiers.</p>
+              <span class="dz-button">CHOISIR MES FICHIERS</span>
+            </div>
+
+            <div id="fileListWrap" class="file-list-wrap" hidden>
+              <ul class="file-list" id="fileList"></ul>
+              <div class="upload-meter">
+                <div class="upload-meter-labels">
+                  <span id="attachSummaryLabel">Pièces jointes email : 0 Mo / 10 Mo max</span>
+                  <span id="attachCountLabel"></span>
+                </div>
+                <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+              </div>
+            </div>
+
+            <div class="bigfile-help" id="bigFileHelp" hidden>
+              <strong><svg><use href="#i-zap"/></svg> Tu as des fichiers lourds (au-delà de la limite email de 10 Mo) ?</strong>
+              <p>Les emails bloquent les pièces jointes trop lourdes. Pour qu'elles arrivent vraiment chez moi :</p>
+              <ol>
+                <li>Envoie ces gros fichiers gratuitement via <strong>SwissTransfer</strong> ou <strong>WeTransfer</strong> (sans créer de compte) à l'adresse <code>jerem.haddad24@gmail.com</code>.</li>
+                <li>Ou colle simplement le lien de partage (Google Drive, Dropbox, Mega…) dans le champ ci-dessous.</li>
+              </ol>
+              <div class="bigfile-btns">
+                <button type="button" class="btn btn-dark btn-sm" id="openSwissBtn">Ouvrir SwissTransfer ↗</button>
+                <button type="button" class="btn btn-light btn-sm" id="openWetransferBtn">WeTransfer ↗</button>
+                <button type="button" class="btn btn-yellow btn-sm" id="copyEmailBtn">Copier mon email</button>
+              </div>
+            </div>
+
+            <label class="field">Lien vers tes fichiers lourds ou référence en ligne <span id="linkHint" class="field-hint">(optionnel si tout passe en pièce jointe)</span>
+              <input type="url" name="lien_fichiers" id="fLink" placeholder="https://swisstransfer.com/… ou lien Drive / Instagram / Pinterest">
+            </label>
+
+            <label class="field">Raconte-moi ton projet, même en deux lignes *
+              <textarea name="message" id="fMessage" rows="5" required placeholder="Ex. : Je voudrais transformer le personnage de cette image en figurine d'environ 15 cm, peinte à la main, pour offrir à mon frère. Est-ce possible ?"></textarea>
+            </label>
+
+            <label class="consent-check">
+              <input type="checkbox" name="consentement" value="Oui, accord pour traiter la demande" required>
+              <span>J'accepte que mes coordonnées, mon message et mes fichiers soient transmis par email à Jérémy Haddad uniquement pour répondre à ma demande de devis. Pas de newsletter, pas de revente de données. *</span>
+            </label>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-red btn-xl btn-submit" id="submitBtn">
+                <svg><use href="#i-upload"/></svg> <span>ENVOYER MON PROJET À JÉRÉMY</span>
+              </button>
+              <p class="secure-note"><svg><use href="#i-check"/></svg> Sans compte • Gratuit • Aucun paiement demandé</p>
+            </div>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-fallback" id="formFallback" hidden>
+              <h3>Une solution de secours en un clic</h3>
+              <p>Ton brief est prêt et rien n'est perdu. Choisis comment le faire parvenir à Jérémy :</p>
+              <div class="fallback-btns">
+                <a href="#" class="btn btn-dark" id="mailtoFallbackBtn">Ouvrir ma messagerie (mail pré-rempli)</a>
+                <button type="button" class="btn btn-yellow" id="downloadBriefBtn"><svg><use href="#i-download"/></svg> Télécharger le brief (.txt)</button>
+                <button type="button" class="btn btn-light" id="copyBriefBtn">Copier le texte du brief</button>
+              </div>
+              <p class="fallback-insta">Envie de discuter direct en DM ? <a href="https://www.instagram.com/couscousart/" target="_blank" rel="noopener noreferrer">Écris à @couscousart sur Instagram ↗</a> avec ton brief copié !</p>
+            </div>
+          </form>
+
+          <iframe name="formsubmitFrame" id="formsubmitFrame" title="Envoi sécurisé du formulaire" hidden></iframe>
+
+          <aside class="depot-aside">
+            <div class="aside-card">
+              <span class="aside-badge">MODE D'EMPLOI</span>
+              <h3>Qu'est-ce que je peux envoyer ?</h3>
+              <ul class="can-send-list">
+                <li><strong>Une image trouvée en ligne</strong><span>Même imparfaite : elle sert de point de départ à la discussion.</span></li>
+                <li><strong>Un croquis fait main</strong><span>Pris en photo au téléphone, recto-verso, peu importe le niveau de dessin !</span></li>
+                <li><strong>Un concept complet</strong><span>Planches de vues, logo, PDF, fiche personnage, références couleur.</span></li>
+                <li><strong>Un fichier 3D existant</strong><span><code>.stl</code>, <code>.obj</code>, <code>.3mf</code>, <code>.step</code> : je vérifie s'il est imprimable et je le répare si besoin.</span></li>
+              </ul>
+            </div>
+            <div class="aside-card aside-tips">
+              <span class="aside-badge">BON À SAVOIR</span>
+              <h3>Ce qui aide à avoir un devis rapide :</h3>
+              <ul class="tip-list">
+                <li>La <strong>taille approximative</strong> rêvée (en cm ou par rapport à ta main).</li>
+                <li>L'<strong>usage</strong> : déco, figurine à poser, cosplay à porter, cadeau, mascotte de vitrine.</li>
+                <li>L'<strong>effet couleur</strong> : brut à peindre toi-même ou peint par mes soins.</li>
+                <li>La <strong>date souhaitée</strong> si c'est un cadeau ou un événement.</li>
+              </ul>
+            </div>
+            <div class="aside-direct">
+              <p>Tu préfères ne pas passer par le formulaire ?</p>
+              <a href="mailto:jerem.haddad24@gmail.com?subject=Projet%203D%20-%20CouscousArt" class="btn btn-dark btn-block"><svg><use href="#i-mail"/></svg> MAIL DIRECT</a>
+              <a href="https://www.instagram.com/couscousart/" target="_blank" rel="noopener noreferrer" class="btn btn-insta btn-block"><svg><use href="#i-insta"/></svg> DM INSTAGRAM</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUI SUIS-JE & CONTACTS -->
+    <section class="section about-section" id="contact">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-portrait-card">
+            <div class="portrait-frame">
+              <img src="assets/img/jeremy-portrait.webp" alt="Jérémy Haddad, créateur CouscousArt" class="jeremy-pic">
+              <div class="avatar-bubble"><img src="assets/img/brand/avatar.webp" alt="Avatar illustré CouscousMan"></div>
+            </div>
+            <div class="about-name-plate">
+              <strong>JÉRÉMY HADDAD</strong>
+              <span>Alias CouscousArt • Marseille</span>
+            </div>
+          </div>
+
+          <div class="about-text">
+            <span class="kicker kicker-red">L'HOMME DERRIÈRE L'IMPRIMANTE</span>
+            <h2>DU TRAIT AU VOLUME,<br><span>JUSQU'À L'OBJET.</span></h2>
+            <p>Je m'appelle Jérémy Haddad. Sous le nom <strong>CouscousArt</strong>, je crée des personnages qui sortent de l'écran. Formé à l'animation 2D/3D et au jeu vidéo (Ynov Campus, Aix-en-Provence) et freelance depuis 2022, je passe à l'aise du crayon au sculpt numérique, puis de l'imprimante au pinceau.</p>
+            <p>Ce que j'aime par-dessus tout ? L'humour, l'étrange, les personnages expressifs et les objets qui racontent une histoire. Que tu sois un particulier avec une idée de cadeau ou une marque qui cherche sa mascotte en volume, tu parles directement avec la personne qui fabrique ta pièce.</p>
+            <div class="skills-tags" aria-label="Logiciels maîtrisés">
+              <span>ZBrush</span><span>Nomad Sculpt</span><span>Maya</span><span>Blender</span><span>Substance Painter</span><span>Photoshop</span><span>Procreate</span><span>Unreal Engine</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-title-row">
+          <h3>PARLE-MOI DE TON PROJET — RÉPONSE SOUS 24 À 48 H</h3>
+          <span class="no-phone-badge">Contact écrit uniquement (pas d'appel)</span>
+        </div>
+        <div class="contact-cards">
+          <a class="contact-card cc-mail" href="mailto:jerem.haddad24@gmail.com?subject=Projet%20impression%20ou%20sculpture%203D">
+            <svg><use href="#i-mail"/></svg>
+            <div><small>EMAIL DIRECT (le plus complet)</small><strong>jerem.haddad24@gmail.com</strong></div>
+            <span class="cc-arrow">↗</span>
+          </a>
+          <a class="contact-card cc-insta" href="https://www.instagram.com/couscousart/" target="_blank" rel="noopener noreferrer">
+            <svg><use href="#i-insta"/></svg>
+            <div><small>INSTAGRAM • COULISSES &amp; DM</small><strong>@couscousart</strong></div>
+            <span class="cc-arrow">↗</span>
+          </a>
+          <a class="contact-card cc-linkedin" href="https://www.linkedin.com/in/jeremy-haddad-42745735b/" target="_blank" rel="noopener noreferrer">
+            <svg><use href="#i-linkedin"/></svg>
+            <div><small>LINKEDIN • PROJETS PROS</small><strong>Jérémy Haddad</strong></div>
+            <span class="cc-arrow">↗</span>
+          </a>
+          <a class="contact-card cc-web" href="https://couscousman1.github.io/" target="_blank" rel="noopener noreferrer">
+            <svg><use href="#i-globe"/></svg>
+            <div><small>PORTFOLIO COMPLET</small><strong>couscousman1.github.io</strong></div>
+            <span class="cc-arrow">↗</span>
+          </a>
+          <div class="contact-card cc-city">
+            <svg><use href="#i-pin"/></svg>
+            <div><small>LOCALISATION</small><strong>Marseille, Bouches-du-Rhône</strong><small>Remise en main possible sur Marseille • Envoi France sur devis</small></div>
+          </div>
+          <button type="button" class="contact-card cc-copy" id="copyContactBtn">
+            <svg><use href="#i-check"/></svg>
+            <div><small>COPIER MES COORDONNÉES</small><strong>Email + liens en 1 clic</strong></div>
+          </button>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-wrap">
+          <h3 class="faq-title">LES QUESTIONS QU'ON ME POSE AVANT DE SE LANCER</h3>
+          <div class="faq-list">
+            <details>
+              <summary>Combien coûte une figurine ou une sculpture sur mesure ?</summary>
+              <p>Dans la boutique, les tailles non peintes suivent des fourchettes claires : <strong>S de 15 à 30 €</strong>, <strong>M de 35 à 45 €</strong>, <strong>L de 50 à 70 €</strong> et <strong>XL (30 à 35 cm) de 75 à 85 €</strong> — chaque pièce varie dans sa fourchette selon ses détails, et la taille <strong>Sur mesure</strong> est à <strong>voir devis</strong>. La peinture à la main est un supplément optionnel. Pour une sculpture entièrement créée sur mesure, le prix dépend du temps de travail de sculpture, de la taille de la pièce, de la complexité des détails et de si vous la voulez simplement imprimée non peinte ou aussi peinte à la main. <strong>Le prix de l'envoi dépend de la taille et du poids du colis et sera pris en compte dans le devis.</strong></p>
+            </details>
+            <details>
+              <summary>Mon fichier 3D est lourd ou n'est pas prêt pour l'impression, tu peux le reprendre ?</summary>
+              <p>Oui : découpe en pièces, ajout de tenons d'assemblage, fermeture de coques non étanches, épaisseur des parois, tenue debout. Pour les fichiers qui dépassent 10 Mo, utilise le lien de transfert prévu dans le formulaire.</p>
+            </details>
+            <details>
+              <summary>Est-ce que je vois le modèle avant que tu imprimes ?</summary>
+              <p>Toujours. Pour une sculpture sur mesure, je t'envoie des vues du modèle 3D (rendus sous différents angles) et on valide ensemble la pose, les proportions et les couleurs prévues avant de lancer l'impression.</p>
+            </details>
+            <details>
+              <summary>Combien de temps faut-il pour recevoir ma pièce ?</summary>
+              <p>Compte généralement de 1 à 3 semaines selon la taille, le temps de peinture et mon planning d'impression — cela sera précisé dans le devis. Si c'est pour un cadeau à date fixe, indique-le dans ton message : je te dirai franchement si c'est faisable.</p>
+            </details>
+            <details>
+              <summary>Tu livres comment ? Et hors de Marseille ?</summary>
+              <p>Remise en main possible sur Marseille (et alentours selon planning). Pour le reste de la France, envoi en colis suivi soigneusement calé et protégé : <strong>le prix de l'envoi dépend de la taille et du poids du colis, et sera pris en compte dans le devis</strong>. Paiement convenu uniquement après validation du devis.</p>
+            </details>
+            <details>
+              <summary>Peut-on commander une figurine imprimée d'un personnage sous licence (fan art) ?</summary>
+              <p>Oui, vendre une figurine imprimée pour le plaisir personnel (ta collection privée, une figurine d'amateur) est possible même si le personnage vient d'une licence. Mais il faut bien comprendre ce que tu reçois : c'est une <strong>création artisanale non officielle</strong>, sculptée ou imprimée à la main par mes soins — elle ne sera pas exactement identique à la figurine officielle de la marque. Les droits sur le personnage de la licence et sur les produits officiels appartiennent exclusivement aux ayants droit de cette licence, <strong>que je n'ai pas</strong>. Pour un usage commercial de masse ou du merchandising officiel, il faut l'autorisation de l'ayant droit. Pour un personnage 100 % original ou ta propre mascotte, aucune limite de licence !</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER GÉNÉRIQUE FIN DE PUB -->
+  <footer class="site-footer">
+    <div class="footer-marquee" aria-hidden="true">À TOUT DE SUITE SUR COUSCOUSART TV • DU TRAIT AU VOLUME, JUSQU'À L'OBJET •</div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>COUSCOUSART</strong>
+        <p>Sculpture digitale 3D • Impression 3D • Peinture main<br>par Jérémy Haddad, à Marseille.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services &amp; prix indicatifs</a>
+        <a href="#boutique">Boutique 360°</a>
+        <a href="#depot">Dépôt de fichiers</a>
+        <a href="https://www.instagram.com/couscousart/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/in/jeremy-haddad-42745735b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://couscousman1.github.io/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <a href="admin/" target="_blank" rel="noopener">Espace artiste (modifier les prix)</a>
+      </div>
+      <div class="footer-legal">
+        <p>Contact : <a href="mailto:jerem.haddad24@gmail.com">jerem.haddad24@gmail.com</a></p>
+        <p>Site de présentation et de demande de devis — aucun paiement en ligne. Les fan arts sont des impressions artisanales pour le plaisir personnel, non officielles et non identiques aux figurines originales : les droits des personnages sous licence appartiennent à leurs ayants droit respectifs, que je n'ai pas.</p>
+        <p>© <span id="yearNow">2026</span> CouscousArt / Jérémy Haddad.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PANIER / DEVIS DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="cart-head">
+      <h2 id="cartTitle"><svg><use href="#i-cart"/></svg> Mon panier de devis</h2>
+      <button type="button" class="icon-btn" id="cartCloseBtn" aria-label="Fermer le panier"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <p class="cart-sub">Aucun paiement maintenant : cette liste rejoint ton message pour obtenir un devis précis et gratuit.</p>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total-row"><span>Total indicatif</span><strong id="cartTotalLabel">0 €</strong></div>
+      <p class="cart-disclaimer">Estimation indicative. Le prix de l'envoi dépend de la taille et du poids et sera pris en compte dans le devis gratuit confirmé par Jérémy.</p>
+      <button type="button" class="btn btn-red btn-lg btn-block" id="cartCheckoutBtn">CONTINUER AVEC CE PANIER <svg><use href="#i-arrow"/></svg></button>
+      <button type="button" class="link-btn danger-link" id="cartClearBtn">Vider le panier</button>
+    </div>
+  </aside>
+
+  <!-- MODALE 3D INTERACTIVE -->
+  <div class="modal-backdrop" id="viewerBackdrop" hidden></div>
+  <div class="viewer-modal" id="viewerModal" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+    <div class="viewer-head">
+      <div>
+        <span class="viewer-live">● 3D TEMPS RÉEL</span>
+        <h2 id="viewerTitle">Sculpture 3D</h2>
+      </div>
+      <button type="button" class="icon-btn" id="viewerCloseBtn" aria-label="Fermer la vue 3D"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="viewer-stage" id="viewerStage">
+      <div class="viewer-loader" id="viewerLoader"><div class="spinner"></div><span>Chargement de la sculpture…</span></div>
+      <div class="viewer-hint">Tourne à la souris ou au doigt • Molette / pincement pour zoomer</div>
+      <button type="button" class="btn btn-yellow btn-sm viewer-rotate-btn" id="viewerAutoBtn" aria-pressed="true">⟳ Rotation auto : OUI</button>
+    </div>
+    <div class="viewer-toolbar">
+      <div class="finish-swatches" id="finishSwatches" role="group" aria-label="Choisir une couleur / finition d'aperçu"></div>
+      <div class="viewer-actions">
+        <button type="button" class="btn btn-light btn-sm" id="viewerResetBtn"><svg><use href="#i-rotate"/></svg> Recentrer</button>
+        <button type="button" class="btn btn-light btn-sm" id="viewerSnapBtn"><svg><use href="#i-camera"/></svg> Capture PNG</button>
+      </div>
+    </div>
+    <div class="viewer-bottom">
+      <div class="viewer-config-selects">
+        <label>Taille
+          <select id="viewerSizeSelect"></select>
+        </label>
+        <label>Finition d'impression
+          <select id="viewerFinishSelect"></select>
+        </label>
+      </div>
+      <div class="viewer-buy">
+        <div class="viewer-price"><small>À partir de</small><strong id="viewerPriceLabel">—</strong></div>
+        <button type="button" class="btn btn-red btn-lg" id="viewerAddBtn">AJOUTER À MON DEVIS <svg><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX GALERIE -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerie photos" hidden>
+    <button type="button" class="icon-btn lightbox-close" id="lightboxClose" aria-label="Fermer la galerie"><svg><use href="#i-x"/></svg></button>
+    <button type="button" class="lb-nav lb-prev" id="lightboxPrev" aria-label="Photo précédente">◀</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lightboxNext" aria-label="Photo suivante">▶</button>
+  </div>
+
+  <audio id="ambientAudio" src="assets/audio/couscousart-ambiance.mp3" loop preload="none"></audio>
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Monter tout en haut de la page" title="Remonter tout en haut">
+    <svg><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <div class="toast-zone" id="toastZone" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
