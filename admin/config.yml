@@ -58,6 +58,11 @@ collections:
                 widget: number
                 value_type: int
                 min: 1
+              - label: Payable en ligne (seulement tes créations originales, pas les fan arts)
+                name: pay_online
+                widget: boolean
+                default: false
+                required: false
               - label: Étiquette rouge en haut (ex. PRIX DOUX)
                 name: badge
                 widget: string

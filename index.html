@@ -402,13 +402,24 @@
         </div>
 
         <div class="depot-grid">
-          <form id="ideaForm" class="idea-form" method="POST" enctype="multipart/form-data" target="formsubmitFrame" novalidate>
-            <input type="hidden" name="_subject" id="formSubject" value="Nouvelle idée 3D — CouscousArt">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
+          <form id="ideaForm" name="commandes-3d" class="idea-form" method="POST" action="https://couscousart-atelier.netlify.app/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <input type="hidden" name="form-name" value="commandes-3d">
+            <input type="hidden" name="subject" id="formSubject" value="Nouvelle demande 3D — CouscousArt">
             <input type="hidden" name="panier_selection" id="cartFieldInput" value="">
-            <div class="hp-field" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-            <div id="nativeFileInputs"></div>
+            <input type="hidden" name="reference_dossier" id="refFieldHidden" value="">
+            <div class="hp-field" aria-hidden="true"><label>Ne pas remplir <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+            <div id="nativeFileInputs" aria-hidden="true">
+              <input type="file" name="fichier_1" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+              <input type="file" name="fichier_2" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+              <input type="file" name="fichier_3" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+              <input type="file" name="fichier_4" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+              <input type="file" name="fichier_5" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+              <input type="file" name="fichier_6" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+              <input type="file" name="fichier_7" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+              <input type="file" name="fichier_8" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+              <input type="file" name="fichier_9" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+              <input type="file" name="fichier_10" style="position:absolute;left:-99999px;width:2px;height:2px;opacity:0;" tabindex="-1">
+            </div>
 
             <!-- Panier joint -->
             <div class="cart-attach-box" id="formCartBox" hidden>
@@ -471,7 +482,7 @@
               <input type="file" id="fileInput" multiple aria-hidden="true" tabindex="-1">
               <div class="dz-icon"><svg><use href="#i-upload"/></svg></div>
               <strong>GLISSE TES FICHIERS ICI OU CLIQUE POUR CHOISIR</strong>
-              <p>Images (JPG, PNG, WEBP), croquis, PDF, ZIP, ou modèles 3D (.STL, .OBJ, .3MF, .BLEND, .FBX…) — jusqu'à 15 fichiers.</p>
+              <p>Images (JPG, PNG, WEBP), croquis, PDF, ZIP, ou modèles 3D (.STL, .OBJ, .3MF, .BLEND, .FBX…) — jusqu'à 10 fichiers (7,5 Mo max en direct ; les plus gros passent automatiquement par lien sécurisé).</p>
               <span class="dz-button">CHOISIR MES FICHIERS</span>
             </div>
 
@@ -479,7 +490,7 @@
               <ul class="file-list" id="fileList"></ul>
               <div class="upload-meter">
                 <div class="upload-meter-labels">
-                  <span id="attachSummaryLabel">Pièces jointes email : 0 Mo / 10 Mo max</span>
+                  <span id="attachSummaryLabel">Pièces jointes directes : 0 Mo / 7,5 Mo max</span>
                   <span id="attachCountLabel"></span>
                 </div>
                 <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
@@ -534,7 +545,6 @@
             </div>
           </form>
 
-          <iframe name="formsubmitFrame" id="formsubmitFrame" title="Envoi sécurisé du formulaire" hidden></iframe>
 
           <aside class="depot-aside">
             <div class="aside-card">
@@ -650,7 +660,7 @@
             </details>
             <details>
               <summary>Tu livres comment ? Et hors de Marseille ?</summary>
-              <p>Remise en main possible sur Marseille (et alentours selon planning). Pour le reste de la France, envoi en colis suivi soigneusement calé et protégé : <strong>le prix de l'envoi dépend de la taille et du poids du colis, et sera pris en compte dans le devis</strong>. Paiement convenu uniquement après validation du devis.</p>
+              <p>Remise en main possible sur Marseille (et alentours selon planning). Pour le reste de la France, envoi en colis suivi soigneusement calé et protégé : <strong>le prix de l'envoi dépend de la taille et du poids du colis, et sera pris en compte dans le devis</strong>. Pour les pièces payables en ligne, le prix de l'envoi s'affiche dans le panier. Pour le reste, le paiement est convenu après validation du devis.</p>
             </details>
             <details>
               <summary>Peut-on commander une figurine imprimée d'un personnage sous licence (fan art) ?</summary>
@@ -681,7 +691,7 @@
       </div>
       <div class="footer-legal">
         <p>Contact : <a href="mailto:jerem.haddad24@gmail.com">jerem.haddad24@gmail.com</a></p>
-        <p>Site de présentation et de demande de devis — aucun paiement en ligne. Les fan arts sont des impressions artisanales pour le plaisir personnel, non officielles et non identiques aux figurines originales : les droits des personnages sous licence appartiennent à leurs ayants droit respectifs, que je n'ai pas.</p>
+        <p>Commande sur devis, ou paiement en ligne sécurisé par Stripe quand il est proposé. Les fan arts sont des impressions artisanales pour le plaisir personnel, non officielles et non identiques aux figurines originales : les droits des personnages sous licence appartiennent à leurs ayants droit respectifs, que je n'ai pas.</p>
         <p>© <span id="yearNow">2026</span> CouscousArt / Jérémy Haddad.</p>
       </div>
     </div>
@@ -694,12 +704,15 @@
       <h2 id="cartTitle"><svg><use href="#i-cart"/></svg> Mon panier de devis</h2>
       <button type="button" class="icon-btn" id="cartCloseBtn" aria-label="Fermer le panier"><svg><use href="#i-x"/></svg></button>
     </div>
-    <p class="cart-sub">Aucun paiement maintenant : cette liste rejoint ton message pour obtenir un devis précis et gratuit.</p>
+    <p class="cart-sub">Paie tes pièces en ligne quand c'est possible, ou envoie cette liste pour un devis gratuit.</p>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-foot">
       <div class="cart-total-row"><span>Total indicatif</span><strong id="cartTotalLabel">0 €</strong></div>
-      <p class="cart-disclaimer">Estimation indicative. Le prix de l'envoi dépend de la taille et du poids et sera pris en compte dans le devis gratuit confirmé par Jérémy.</p>
-      <button type="button" class="btn btn-red btn-lg btn-block" id="cartCheckoutBtn">CONTINUER AVEC CE PANIER <svg><use href="#i-arrow"/></svg></button>
+      <div class="cart-total-row cart-ship-row" id="cartShipRow" hidden><span>Colissimo suivi (France métropolitaine)</span><span id="cartShipLabel"></span></div>
+      <p class="cart-disclaimer">Remise en main propre à Marseille : gratuite. Le mode de livraison se choisit à l'étape du paiement.</p>
+      <p class="cart-disclaimer" id="cartQuoteNote" hidden>Ce panier contient une pièce sur devis (fan art, sur mesure ou grosse quantité) : envoie-le à Jérémy pour connaître le prix final, livraison comprise.</p>
+      <button type="button" class="btn btn-yellow btn-lg btn-block" id="cartPayBtn" hidden>PAYER EN LIGNE <svg><use href="#i-check"/></svg></button>
+      <button type="button" class="btn btn-red btn-lg btn-block" id="cartCheckoutBtn">DEMANDER UN DEVIS <svg><use href="#i-arrow"/></svg></button>
       <button type="button" class="link-btn danger-link" id="cartClearBtn">Vider le panier</button>
     </div>
   </aside>
@@ -757,6 +770,27 @@
   <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Monter tout en haut de la page" title="Remonter tout en haut">
     <svg><use href="#i-arrow-up"/></svg>
   </button>
+
+  <!-- CHAT AVEC JÉRÉMY -->
+  <button type="button" class="chat-open" id="chatOpenBtn" aria-expanded="false" aria-controls="chatPanel">
+    <svg><use href="#i-mail"/></svg> <span>CHAT</span><span class="chat-dot" id="chatDot" hidden><span class="sr-only">Nouvelle réponse</span></span>
+  </button>
+  <section class="chat-panel" id="chatPanel" aria-labelledby="chatTitle" hidden>
+    <div class="chat-head">
+      <h2 id="chatTitle">Parle à Jérémy</h2>
+      <button type="button" class="icon-btn" id="chatCloseBtn" aria-label="Fermer le chat"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
+    <form class="chat-form" id="chatForm">
+      <div class="chat-who" id="chatWho">
+        <input type="text" id="chatName" required maxlength="60" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="given-name">
+        <input type="email" id="chatEmail" maxlength="120" placeholder="Ton email (facultatif)" aria-label="Ton email, facultatif, pour une réponse si tu quittes le site" autocomplete="email">
+      </div>
+      <textarea id="chatText" rows="2" required maxlength="1500" placeholder="Ton message…" aria-label="Ton message"></textarea>
+      <button type="submit" class="btn btn-red btn-block" id="chatSendBtn">ENVOYER</button>
+      <p class="chat-note" id="chatNote" role="status">Ton message est transmis à Jérémy sur Telegram.</p>
+    </form>
+  </section>
 
   <div class="toast-zone" id="toastZone" aria-live="polite"></div>
 

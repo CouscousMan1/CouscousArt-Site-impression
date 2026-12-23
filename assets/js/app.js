@@ -1,11 +1,14 @@
 import { CONFIG } from './config.js';
 import { PRODUCTS as DEFAULT_PRODUCTS } from './products.js';
+import { MAX_QTY, computePrice, pricesOf, shippingCents } from './pricing.js';
+import './chat.js';
 
 const PRODUCTS = [];
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
 const euro = (n) => `${Math.round(n).toLocaleString('fr-FR')} €`;
+const euroCents = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function formatBytes(bytes) {
@@ -181,12 +184,7 @@ function normalizeProduct(p) {
     specs: Array.isArray(p.specs) ? p.specs : [],
     photos: Array.isArray(p.photos) ? p.photos.map((ph) => ({ src: cleanAssetPath(ph.src), caption: ph.caption || '' })) : [],
     price: Number(p.price_s) || 15,
-    prices: {
-      s: Number(p.price_s) || 15,
-      m: Number(p.price_m) || 35,
-      l: Number(p.price_l) || 50,
-      xl: Number(p.price_xl) || 75,
-    },
+    prices: pricesOf(p),
   };
 }
 
@@ -265,13 +263,57 @@ function addToCart({ product, sizeId, finishId, matNote = '' }) {
   showToast(`${product.name} ajouté à ton devis !`);
 }
 
-function computePrice(product, sizeId, finishId) {
-  if (sizeId === 'sur-mesure') return null; // null = à chiffrer sur devis
-  const sizeOpt = CONFIG.sizeOptions.find((s) => s.id === sizeId) || CONFIG.sizeOptions[0];
-  const finishOpt = CONFIG.finishOptions.find((f) => f.id === finishId) || CONFIG.finishOptions[0];
-  const base = (product.prices && Number.isFinite(product.prices[sizeOpt.id])) ? product.prices[sizeOpt.id] : product.price;
-  return Math.max(1, Math.round(base + finishOpt.delta));
+/* ---------------- Paiement en ligne ---------------- */
+// Articles au format attendu par le serveur, ou null si le panier doit passer par un devis.
+function payableItems() {
+  const items = cart.map((it) => {
+    const [id, size, finish] = it.key.split('|');
+    return { id, size, finish, qty: it.qty, note: it.matNote };
+  });
+  const ok = CONFIG.paymentsEnabled && items.length && items.every((it) => it.size !== 'sur-mesure' && it.qty <= MAX_QTY
+    && PRODUCTS.find((p) => p.id === it.id)?.pay_online === true);
+  return ok && shippingCents(items) !== null ? items : null;
 }
+
+// Un panier gardé d'une ancienne visite reprend les prix actuels du catalogue.
+function refreshCartPrices() {
+  cart = cart.filter((it) => PRODUCTS.some((p) => p.id === it.id));
+  for (const it of cart) {
+    const [id, size, finish] = it.key.split('|');
+    const price = computePrice(PRODUCTS.find((p) => p.id === id), size, finish);
+    it.onQuote = price === null;
+    it.unitPrice = price ?? 0;
+  }
+  saveCart();
+}
+
+function renderPayment() {
+  const items = payableItems();
+  $('#cartShipRow').hidden = !items;
+  $('#cartPayBtn').hidden = !items;
+  $('#cartQuoteNote').hidden = !CONFIG.paymentsEnabled || !cart.length || Boolean(items);
+  if (items) $('#cartShipLabel').textContent = euroCents(shippingCents(items));
+}
+
+$('#cartPayBtn').addEventListener('click', async () => {
+  const btn = $('#cartPayBtn');
+  btn.disabled = true;
+  try {
+    const res = await fetch(`${CONFIG.apiBase}/api/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: payableItems() }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    location.href = data.url;
+  } catch (err) {
+    console.error(err);
+    showToast('Paiement indisponible pour le moment : envoie ton panier en demande de devis.');
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 function renderCart() {
   $('#cartCount').textContent = String(cartCount());
@@ -307,6 +349,8 @@ function renderCart() {
         </div>
       </article>`).join('');
   }
+
+  renderPayment();
 
   // Synchroniser la box dans le formulaire
   const box = $('#formCartBox');
@@ -938,9 +982,6 @@ const ideaForm = $('#ideaForm');
 const fileInput = $('#fileInput');
 const dropZone = $('#dropZone');
 let currentRef = makeRef();
-let nextInput = null;
-let refInput = null;
-let pending = null;
 
 function makeRef() {
   const d = new Date();
@@ -950,26 +991,10 @@ function makeRef() {
 }
 
 function setupHiddenFormFields() {
-  nextInput = document.createElement('input');
-  nextInput.type = 'hidden';
-  nextInput.name = '_next';
-  ideaForm.appendChild(nextInput);
-
-  refInput = document.createElement('input');
-  refInput.type = 'hidden';
-  refInput.name = 'reference_dossier';
-  refInput.value = currentRef;
-  ideaForm.appendChild(refInput);
-
-  const ar = document.createElement('input');
-  ar.type = 'hidden';
-  ar.name = '_autoresponse';
-  ar.value = "Merci pour ton message et ta confiance ! J'ai bien reçu ton idée 3D et tes fichiers. Je te réponds personnellement avec une étude et un devis gratuit sous 24 à 48 h ouvrées. À très vite — Jérémy Haddad / CouscousArt";
-  ideaForm.appendChild(ar);
-
-  ideaForm.action = CONFIG.formEndpoint;
+  ideaForm.action = CONFIG.formEndpoint || (CONFIG.netlifyBaseUrl + '/');
   ideaForm.enctype = 'multipart/form-data';
   ideaForm.method = 'POST';
+  ideaForm.setAttribute('netlify-honeypot', 'bot-field');
 }
 
 function routeFiles() {
@@ -1018,22 +1043,12 @@ function clearAllFiles() {
 }
 
 function syncNativeFileInputs(attachedItems) {
-  const host = $('#nativeFileInputs');
-  host.innerHTML = '';
-  attachedItems.forEach((it, i) => {
-    const inp = document.createElement('input');
-    inp.type = 'file';
-    inp.name = `fichier_${i + 1}`;
-    inp.style.cssText = 'position:absolute;left:-99999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none;';
+  const inputs = $$('#nativeFileInputs input[type="file"]');
+  for (let i = 0; i < inputs.length; i++) {
     const dt = new DataTransfer();
-    dt.items.add(it.file);
-    try {
-      inp.files = dt.files;
-    } catch (err) {
-      console.error('Impossible d’assigner les fichiers à l’input natif', err);
-    }
-    host.appendChild(inp);
-  });
+    if (i < attachedItems.length) dt.items.add(attachedItems[i].file);
+    try { inputs[i].files = dt.files; } catch (e) { console.warn(e); }
+  }
 }
 
 function renderFileList() {
@@ -1066,7 +1081,7 @@ function renderFileList() {
   }
 
   const mb = (bytes / (1024 * 1024)).toFixed(2).replace('.', ',');
-  $('#attachSummaryLabel').textContent = `Pièces jointes email : ${mb} Mo / 10 Mo max`;
+  $('#attachSummaryLabel').textContent = `Pièces jointes directes : ${mb} Mo / 7,5 Mo max`;
   $('#attachCountLabel').textContent = `${attached.length} joint(s) • ${external.length} par lien`;
   const pct = Math.min(100, (bytes / CONFIG.maxEmailAttachmentBytes) * 100);
   const meter = $('#meterFill');
@@ -1118,7 +1133,7 @@ dropZone.addEventListener('drop', (e) => {
 });
 
 window.addEventListener('beforeunload', (e) => {
-  if (selectedFiles.length > 0 && !pending) {
+  if (selectedFiles.length > 0 && !netlifySending) {
     e.preventDefault();
     e.returnValue = '';
   }
@@ -1203,15 +1218,10 @@ function buildBriefText() {
 }
 
 function updateBriefLinks() {
-  if (nextInput) {
-    if (location.protocol === 'http:' || location.protocol === 'https:') {
-      nextInput.value = new URL('merci.html', location.href).href;
-    } else {
-      nextInput.value = '';
-    }
-  }
-  if (refInput) refInput.value = currentRef;
-  $('#formSubject').value = `CouscousArt — ${typeLabels[$('#fType').value] || 'Nouveau projet 3D'} — ${currentRef}`;
+  const refEl = $('#refFieldHidden');
+  if (refEl) refEl.value = currentRef;
+  const subj = $('#formSubject');
+  if (subj) subj.value = `Demande 3D — ${typeLabels[$('#fType').value] || 'Nouveau projet'} — ${currentRef}`;
   $('#cartFieldInput').value = cartLinesText();
 
   const subject = `Projet 3D CouscousArt — ${$('#fType').value ? typeLabels[$('#fType').value] : 'Nouvelle idée'} (${currentRef})`;
@@ -1277,10 +1287,10 @@ $$('#ideaForm input, #ideaForm select, #ideaForm textarea').forEach((el) => {
   });
 });
 
-/* Envoi via iframe cachée (multipart natif : garantit les pièces jointes email) */
+/* Envoi AJAX direct vers Netlify Forms (multipart natif, fichiers inclus, confirmation HTTP réelle) */
 const formStatus = $('#formStatus');
 const submitBtn = $('#submitBtn');
-const frame = $('#formsubmitFrame');
+let netlifySending = false;
 
 function setStatus(kind, html) {
   formStatus.hidden = false;
@@ -1288,126 +1298,89 @@ function setStatus(kind, html) {
   formStatus.innerHTML = html;
 }
 
-function cleanupPending() {
-  if (!pending) return;
-  clearTimeout(pending.stallTimer);
-  clearTimeout(pending.slowTimer);
-  clearTimeout(pending.hardTimer);
-  pending = null;
-  submitBtn.disabled = false;
-  submitBtn.querySelector('span').textContent = 'ENVOYER MON PROJET À JÉRÉMY';
-  $('#formFallback').hidden = true;
-}
-
-window.addEventListener('message', (e) => {
-  if (e.origin !== window.location.origin) return;
-  if (!e.data || e.data.type !== 'couscousart-merci') return;
-  if (!pending) return;
-  const { attachedCount } = pending;
-  cleanupPending();
-  $('#formFallback').hidden = true;
-  setStatus('success', `
-    <h3>★ Envoyé et confirmé, 5 sur 5 ! (Réf. ${esc(currentRef)})</h3>
-    <p>Ton message et <strong>${attachedCount} pièce(s) jointe(s)</strong> sont bien partis vers <strong>${esc(CONFIG.email)}</strong>. Un accusé de réception automatique t’a aussi été envoyé si ta boîte le permet (pense à vérifier ton dossier spam).</p>
-    <p>Jérémy te répond personnellement sous 24 à 48 h ouvrées. Une envie d’échanger plus vite ? <a href="${CONFIG.instagram}" target="_blank" rel="noopener noreferrer"><strong>Envoie ta réf ${esc(currentRef)} en DM à @couscousart ↗</strong></a></p>
-  `);
-  sfx.fanfare();
-  showToast('Message confirmé par le serveur d’envoi !');
-  clearAllFiles();
-  cart = [];
-  saveCart();
-  renderCart();
-  currentRef = makeRef();
-  updateBriefLinks();
-  formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-});
-
-function onPendingFrameLoad() {
-  if (!pending) return;
-  pending.lastFrameLoad = Date.now();
-  scheduleStallCheck();
-}
-
-function scheduleStallCheck() {
-  if (!pending) return;
-  clearTimeout(pending.stallTimer);
-  pending.stallTimer = setTimeout(() => {
-    if (!pending) return;
-    // On laisse passer 5,5 s d'inactivité après le dernier chargement de l'iframe avant d'afficher l'aide d'activation.
-    if (Date.now() - pending.lastFrameLoad < 5400) {
-      scheduleStallCheck();
-      return;
-    }
-    submitBtn.disabled = false;
-    submitBtn.querySelector('span').textContent = 'RÉESSAYER L’ENVOI';
-    setStatus('warn', `
-      <h3>La confirmation n’a pas pu être vérifiée automatiquement.</h3>
-      <p>Cela arrive dans 2 cas : soit la connexion a été lente, soit c’est le <strong>tout premier envoi</strong> de ce site via FormSubmit.</p>
-      <p><strong>Cas du premier envoi :</strong> FormSubmit envoie un email d’activation à Jérémy (${esc(CONFIG.email)}). Il faut cliquer une fois sur le lien d’activation dans cette boîte mail, puis renvoyer le formulaire — les pièces jointes sont toujours là !</p>
-      <p>Sinon, rien n’est perdu : utilise l’un des boutons de secours ci-dessous pour envoyer ton brief immédiatement.</p>
-    `);
-    $('#formFallback').hidden = false;
-    updateBriefLinks();
-  }, 5600);
-}
-
-frame.addEventListener('load', onPendingFrameLoad);
-
-ideaForm.addEventListener('submit', (e) => {
+ideaForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (netlifySending) return;
   $('#fLink').setCustomValidity('');
 
-  if (ideaForm.querySelector('[name="_honey"]').value) return; // honeypot anti-spam
+  if (ideaForm.querySelector('[name="bot-field"]').value) return;
 
   const { attached, external } = routeFiles();
   if (external.length > 0 && !$('#fLink').value.trim()) {
-    $('#fLink').setCustomValidity('Tu as des fichiers trop lourds pour l’email (« Via ton lien »). Ajoute un lien de téléchargement SwissTransfer / Drive ou retire ces fichiers de la liste.');
+    $('#fLink').setCustomValidity('Tu as des fichiers au-delà de la limite directe (« Via ton lien »). Colle le lien de partage SwissTransfer / WeTransfer / Drive ou retire ces fichiers de la liste.');
     $('#fLink').reportValidity();
     $('#bigFileHelp').scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-
   if (!ideaForm.reportValidity()) return;
 
   if (location.protocol === 'file:') {
-    setStatus('warn', `<h3>Site ouvert en simple fichier (file://)</h3><p>Pour envoyer directement au serveur mail, ouvre le site avec <strong>LANCER_LE_SITE.bat</strong> (adresse http://localhost:…) ou sur la version en ligne. Ton brief complet est prêt ci-dessous :</p>`);
+    setStatus('warn', `<h3>Ouvre le site via une adresse http(s) pour envoyer les fichiers</h3><p>Lance <strong>LANCER_LE_SITE.bat</strong> ou passe par le site en ligne. Ton brief est prêt ci-dessous :</p>`);
     $('#formFallback').hidden = false;
     updateBriefLinks();
     return;
   }
 
-  cleanupPending();
-  $('#formFallback').hidden = true;
-  updateBriefLinks();
   syncNativeFileInputs(attached);
+  updateBriefLinks();
 
+  netlifySending = true;
   submitBtn.disabled = true;
   submitBtn.querySelector('span').textContent = 'ENVOI EN COURS…';
-  setStatus('loading', '<div class="spinner"></div><div><strong>Transmission de ton brief et de tes fichiers…</strong><br><span style="font-size:13px">Ne ferme pas cette fenêtre pendant quelques secondes.</span></div>');
+  setStatus('loading', '<div class="spinner"></div><div><strong>Envoi de ton brief et de tes fichiers…</strong><br><span style="font-size:13px">Envoie directe en cours, quelques secondes suffisent.</span></div>');
 
-  pending = {
-    ref: currentRef,
-    attachedCount: attached.length,
-    lastFrameLoad: Date.now(),
-    stallTimer: null,
-    slowTimer: null,
-    hardTimer: null,
-  };
-  pending.slowTimer = setTimeout(() => {
-    if (!pending) return;
-    setStatus('loading', '<div class="spinner"></div><div><strong>Toujours en cours d’envoi…</strong><br><span style="font-size:13px">Le service d’envoi gratuit peut prendre 1 à 2 minutes. C’est normal : ne clique pas une deuxième fois et ne ferme pas la page.</span></div>');
-  }, 15000);
-  pending.hardTimer = setTimeout(() => {
-    if (!pending) return;
-    submitBtn.disabled = false;
-    submitBtn.querySelector('span').textContent = 'RÉESSAYER L’ENVOI';
-    setStatus('warn', `<h3>Le serveur d’envoi gratuit n’a pas confirmé à temps (plus de 2 minutes).</h3><p>Si tu n’as pas encore cliqué sur le lien d’activation FormSubmit reçu dans ta boîte Gmail (${esc(CONFIG.email)}), fais-le puis revérifie ton dossier spam. Sinon leur serveur est momentanément saturé : réessaie une fois, ou envoie ton brief immédiatement avec les boutons de secours ci-dessous (ton texte et tes fichiers sont toujours là).</p>`);
+  const slowMsg = setTimeout(() => {
+    if (netlifySending) {
+      setStatus('loading', '<div class="spinner"></div><div><strong>Transmission des fichiers…</strong><br><span style="font-size:13px">Les pièces jointes montent, ne ferme pas la page.</span></div>');
+    }
+  }, 12000);
+
+  try {
+    const fd = new FormData(ideaForm);
+    fd.set('form-name', 'commandes-3d');
+    fd.set('reference_dossier', currentRef);
+    const targetUrl = location.hostname.endsWith('netlify.app') ? '/' : (CONFIG.netlifyBaseUrl + '/');
+    const controller = new AbortController();
+    const to = setTimeout(() => controller.abort(), 60000);
+    let resp;
+    try {
+      resp = await fetch(targetUrl, { method: 'POST', body: fd, signal: controller.signal });
+    } finally {
+      clearTimeout(to);
+    }
+    clearTimeout(slowMsg);
+
+    if (!resp.ok) {
+      throw new Error('HTTP ' + resp.status);
+    }
+
+    const sentCount = attached.length;
+    const sentRef = currentRef;
+    setStatus('success', `
+      <h3>✔ Demande envoyée et confirmée ! (Réf. ${esc(sentRef)})</h3>
+      <p>Ta demande et ${sentCount > 0 ? `<strong>${sentCount} fichier(s) joint(s)</strong>` : 'ta description'} ont bien été enregistrés sur le serveur de Jérémy. Ils arrivent directement dans son tableau <strong>Notion Commandes</strong> et lui sont signalés par email.</p>
+      <p>Une question complémentaire ? <a href="${CONFIG.instagram}" target="_blank" rel="noopener noreferrer"><strong>DM Instagram @couscousart ↗</strong></a> en indiquant ta réf. ${esc(sentRef)}.</p>
+    `);
+    $('#formFallback').hidden = true;
+    sfx.fanfare();
+    showToast('Demande transmise avec succès !');
+    clearAllFiles();
+    cart = [];
+    saveCart();
+    renderCart();
+    currentRef = makeRef();
+    updateBriefLinks();
+    formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (err) {
+    clearTimeout(slowMsg);
+    setStatus('warn', `<h3>L’envoi automatique n’a pas abouti (${esc(String(err.message || err))}).</h3><p>Rien n’est perdu : ton message et ta sélection sont toujours là. Clique sur « ENVOYER MON PROJET À JÉRÉMY » pour réessayer ou utilise l’un des boutons de secours ci-dessous (ta messagerie ou le brief en .txt).</p>`);
     $('#formFallback').hidden = false;
     updateBriefLinks();
-  }, 125000);
-
-  // Soumission native multipart/form-data vers l'iframe cachée
-  HTMLFormElement.prototype.submit.call(ideaForm);
+  } finally {
+    netlifySending = false;
+    submitBtn.disabled = false;
+    submitBtn.querySelector('span').textContent = 'ENVOYER MON PROJET À JÉRÉMY';
+  }
 });
 
 /* ---------------- Divers UI ---------------- */
@@ -1437,6 +1410,7 @@ $('#yearNow').textContent = String(new Date().getFullYear());
 /* Init après chargement du catalogue éditable par le CMS */
 async function initApp() {
   await loadCatalogue();
+  refreshCartPrices();
   buildTvChannels();
   setupHiddenFormFields();
   tvPlayer.muted = true;

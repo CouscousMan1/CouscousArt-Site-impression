@@ -8,14 +8,30 @@ export const CONFIG = {
   linkedin: 'https://www.linkedin.com/in/jeremy-haddad-42745735b/',
   portfolio: 'https://couscousman1.github.io/',
 
-  // Envoi des demandes + fichiers (<= 10 Mo au total) par email, sans serveur.
-  formEndpoint: 'https://formsubmit.co/jerem.haddad24@gmail.com',
-  maxEmailAttachmentBytes: 9.5 * 1024 * 1024,
-  maxFilesCount: 15,
+  // Formulaire branché sur Netlify Forms (aucune activation mail à attendre, pièces jointes <= 7,2 Mo)
+  formMode: 'netlify',
+  netlifyBaseUrl: 'https://couscousart-atelier.netlify.app',
+  formEndpoint: 'https://couscousart-atelier.netlify.app/',
+  // Serveur du paiement et du chat (dossier netlify/functions)
+  apiBase: ['couscousart-atelier.netlify.app', 'localhost'].includes(globalThis.location?.hostname) ? '' : 'https://couscousart-atelier.netlify.app',
+  maxEmailAttachmentBytes: 7.2 * 1024 * 1024,
+  maxFilesCount: 10,
 
   // Pour les fichiers plus lourds (gros .obj, .stl, vidéos de concept)
   bigFileTransferUrl: 'https://www.swisstransfer.com/fr-fr',
   altTransferUrl: 'https://wetransfer.com/',
+
+  // Passer à true quand Stripe est configuré (voir ACTIVER_PAIEMENT_ET_CHAT.txt).
+  paymentsEnabled: false,
+
+  // Livraison : poids estimés par taille (À VÉRIFIER avec une balance), emballage compris à part.
+  shipping: {
+    packagingGrams: 200,
+    sizeGrams: { s: 150, m: 350, l: 900, xl: 2000 },
+    // Colissimo à domicile, France métropolitaine, tarifs au 1er janvier 2027 : [poids max en g, prix en centimes]
+    // https://www.laposte.fr/tarif-colissimo
+    colissimo: [[250, 579], [500, 799], [750, 979], [1000, 1009], [2000, 1179], [5000, 1829], [10000, 2669], [15000, 3379], [30000, 4179]],
+  },
 
   currency: '€',
   // Suppléments de finition indicatifs sur le prix de taille (modifiés par devis final).

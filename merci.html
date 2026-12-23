@@ -15,10 +15,14 @@
 <body>
   <div class="box">
     <h1>Bien reçu, 5 sur 5 !</h1>
-    <p>Merci pour ton message et tes fichiers. Jérémy te répond personnellement sous 24 à 48 h ouvrées.</p>
+    <p id="merciText">Merci pour ton message et tes fichiers. Jérémy te répond personnellement sous 24 à 48 h ouvrées.</p>
     <a class="btn" href="index.html" target="_top">Retourner au site CouscousArt</a>
   </div>
   <script>
+    if (new URLSearchParams(location.search).get('paiement') === 'ok') {
+      document.getElementById('merciText').textContent = 'Merci pour ta commande ! Jérémy est prévenu et te contacte par email pour la suite.';
+      try { localStorage.removeItem('couscousart_cart_v1'); } catch (e) {}
+    }
     try {
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({ type: 'couscousart-merci', ok: true }, window.location.origin);

@@ -1,0 +1,47 @@
+ACTIVER LES NOTIFICATIONS, LE CHAT ET LE PAIEMENT (1 seule fois)
+================================================================
+Ne colle JAMAIS les clés ci-dessous dans un fichier du site : le dépôt GitHub
+est public. Elles vont uniquement dans Netlify.
+
+A) LE BOT TELEGRAM (notifications + chat)
+1. Installe Telegram sur ton téléphone avec ton numéro.
+   Paramètres > Confidentialité > Numéro de téléphone : « Personne ».
+2. Cherche @BotFather, envoie /newbot, choisis un nom. Il te donne un jeton.
+
+B) STRIPE (paiement par carte)
+1. Crée ton compte sur https://dashboard.stripe.com (identité + IBAN demandés).
+2. Reste d'abord en mode test : copie la clé secrète qui commence par sk_test_
+
+C) NETLIFY (projet couscousart-atelier)
+1. Relie le projet au dépôt GitHub CouscousArt-Site-impression, branche main.
+   Chaque publication GitHub met alors aussi à jour le serveur.
+2. Dans les variables d'environnement du projet, ajoute :
+     TELEGRAM_BOT_TOKEN = le jeton de BotFather
+     STRIPE_SECRET_KEY  = la clé sk_test_
+3. Relance un déploiement, puis ouvre :
+     https://couscousart-atelier.netlify.app/api/telegram
+   La page doit dire « Bot branché ».
+4. Envoie « salut » à ton bot. Il répond avec ton TELEGRAM_CHAT_ID.
+   Ajoute-le dans les variables Netlify, puis relance un déploiement.
+
+D) PRÉVENIR STRIPE
+Dans Stripe, ajoute un webhook (destination d'événements) vers :
+     https://couscousart-atelier.netlify.app/api/stripe-webhook
+avec les événements :
+     checkout.session.completed
+     checkout.session.async_payment_succeeded
+
+E) TESTER, PUIS PASSER EN VRAI
+1. Achète une pièce avec la carte de test 4242 4242 4242 4242 (date future,
+   CVC au hasard). Ton téléphone doit sonner.
+   Le bouton de paiement n'apparaît qu'avec paymentsEnabled: true dans
+   assets/js/config.js.
+2. Pour encaisser : remplace la clé par sk_live_, refais l'étape D en mode
+   réel, puis relance un déploiement.
+
+AU QUOTIDIEN
+- Répondre à un client : dans Telegram, « Répondre » sur SON message.
+- Faire payer un devis : crée un lien de paiement dans Stripe et colle-le dans
+  ta réponse. Il devient cliquable dans le chat.
+- Rendre une pièce payable : case « Payable en ligne » dans Sveltia.
+- Poids et tarifs d'envoi : bloc « shipping » dans assets/js/config.js.

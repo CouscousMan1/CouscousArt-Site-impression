@@ -44,7 +44,8 @@
       "price_s": 18,
       "price_m": 37,
       "price_l": 54,
-      "price_xl": 77
+      "price_xl": 77,
+      "pay_online": false
     },
     {
       "id": "eminem",
@@ -86,7 +87,8 @@
       "price_s": 30,
       "price_m": 45,
       "price_l": 70,
-      "price_xl": 85
+      "price_xl": 85,
+      "pay_online": false
     },
     {
       "id": "bonhomme-fluo",
@@ -132,7 +134,8 @@
       "price_s": 25,
       "price_m": 42,
       "price_l": 63,
-      "price_xl": 82
+      "price_xl": 82,
+      "pay_online": true
     },
     {
       "id": "hercule",
@@ -174,7 +177,8 @@
       "price_s": 30,
       "price_m": 45,
       "price_l": 70,
-      "price_xl": 85
+      "price_xl": 85,
+      "pay_online": true
     },
     {
       "id": "ati",
@@ -208,7 +212,8 @@
       "price_s": 25,
       "price_m": 42,
       "price_l": 63,
-      "price_xl": 82
+      "price_xl": 82,
+      "pay_online": true
     },
     {
       "id": "chopper",
@@ -250,7 +255,8 @@
       "price_s": 23,
       "price_m": 40,
       "price_l": 61,
-      "price_xl": 80
+      "price_xl": 80,
+      "pay_online": false
     },
     {
       "id": "caine",
@@ -292,7 +298,8 @@
       "price_s": 20,
       "price_m": 38,
       "price_l": 57,
-      "price_xl": 78
+      "price_xl": 78,
+      "pay_online": false
     },
     {
       "id": "king",
@@ -334,7 +341,8 @@
       "price_s": 18,
       "price_m": 37,
       "price_l": 54,
-      "price_xl": 77
+      "price_xl": 77,
+      "pay_online": false
     },
     {
       "id": "nain",
@@ -368,7 +376,8 @@
       "price_s": 15,
       "price_m": 35,
       "price_l": 50,
-      "price_xl": 75
+      "price_xl": 75,
+      "pay_online": true
     },
     {
       "id": "masque",
@@ -410,7 +419,8 @@
       "price_s": 20,
       "price_m": 38,
       "price_l": 57,
-      "price_xl": 78
+      "price_xl": 78,
+      "pay_online": false
     },
     {
       "id": "statue-luma",
@@ -444,7 +454,8 @@
       "price_s": 15,
       "price_m": 35,
       "price_l": 50,
-      "price_xl": 75
+      "price_xl": 75,
+      "pay_online": false
     },
     {
       "id": "jejew",
@@ -482,7 +493,8 @@
       "price_s": 30,
       "price_m": 45,
       "price_l": 70,
-      "price_xl": 85
+      "price_xl": 85,
+      "pay_online": true
     }
   ]
 }
