@@ -10,9 +10,8 @@ export default {
       data.taille_quantite && `Taille / quantité : ${data.taille_quantite}`,
       data.delai_souhaite && `Pour quand : ${data.delai_souhaite}`,
       data.lien_fichiers && `Fichiers : ${data.lien_fichiers}`,
-      '',
-      data.message,
+      `\n${data.message}`,
       data.panier_selection && `\n${data.panier_selection}`,
-    ].filter((l) => l || l === '').join('\n'));
+    ].filter(Boolean).join('\n'));
   },
 };
