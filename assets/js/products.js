@@ -36,6 +36,14 @@ export const PRODUCTS = [
         "caption": "L’enseigne Kurama Japanese Food à La Valentine, Marseille."
       },
       {
+        "src": "assets/img/kurama-comptoir.webp",
+        "caption": "Le renard à côté de la caisse, au milieu des décorations de Noël."
+      },
+      {
+        "src": "assets/img/kurama-stand.webp",
+        "caption": "Le stand Kurama décoré pour les fêtes, le renard posé sur le comptoir."
+      },
+      {
         "src": "assets/img/views/kurama-4views.webp",
         "caption": "Les 4 vues du sculpt 3D : face, profils et dos."
       }
@@ -242,6 +250,10 @@ export const PRODUCTS = [
         "caption": "Assemblage du haut du corps et du chapeau à croix."
       },
       {
+        "src": "assets/img/chopper/appret.webp",
+        "caption": "Atelier en cours : Chopper en apprêt gris, son grand chapeau à croix peint en doré."
+      },
+      {
         "src": "assets/img/views/chopper-4views.webp",
         "caption": "Les 4 vues du fichier 3D préparé pour l’impression."
       }
@@ -434,6 +446,18 @@ export const PRODUCTS = [
       {
         "src": "assets/img/alien-print.webp",
         "caption": "La vraie figurine imprimée en blanc satiné avec sa bande visière dorée métallique."
+      },
+      {
+        "src": "assets/img/luma-1.webp",
+        "caption": "Luma terminé : bande visière dorée et socle blanc cerclé d’or."
+      },
+      {
+        "src": "assets/img/luma-2.webp",
+        "caption": "Vue de trois quarts : le visage doré sous le grand crâne blanc satiné."
+      },
+      {
+        "src": "assets/img/luma-3.webp",
+        "caption": "Vue de profil : Luma en équilibre sur ses roches."
       },
       {
         "src": "assets/img/views/statue-luma-4views.webp",
