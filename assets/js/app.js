@@ -1358,7 +1358,7 @@ ideaForm.addEventListener('submit', async (e) => {
     const sentRef = currentRef;
     setStatus('success', `
       <h3>✔ Demande envoyée et confirmée ! (Réf. ${esc(sentRef)})</h3>
-      <p>Ta demande et ${sentCount > 0 ? `<strong>${sentCount} fichier(s) joint(s)</strong>` : 'ta description'} ont bien été enregistrés sur le serveur de Jérémy. Ils arrivent directement dans son tableau <strong>Notion Commandes</strong> et lui sont signalés par email.</p>
+      <p>Ta demande et ${sentCount > 0 ? `<strong>${sentCount} fichier(s) joint(s)</strong>` : 'ta description'} ont bien été enregistrés. <strong>Jérémy est prévenu sur son téléphone</strong> et te répond par email.</p>
       <p>Une question complémentaire ? <a href="${CONFIG.instagram}" target="_blank" rel="noopener noreferrer"><strong>DM Instagram @couscousart ↗</strong></a> en indiquant ta réf. ${esc(sentRef)}.</p>
     `);
     $('#formFallback').hidden = true;
