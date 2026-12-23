@@ -18,7 +18,7 @@ export default async (req) => {
   if (String(message.chat.id) !== owner) return new Response('ok');
 
   const chatId = message.reply_to_message && await store().get(`tg/${message.reply_to_message.message_id}`);
-  if (!chatId) await notify('⚠️ Pas envoyé : utilise « Répondre » sur le message du client.');
+  if (!chatId) await notify('⚠️ Pas envoyé, je ne sais pas à quel client tu écris. Fais glisser son message vers la gauche (ou appui long > Répondre), puis écris.');
   else if (!message.text) await notify('⚠️ Pas envoyé : le chat du site accepte seulement du texte.');
   else await appendMessage(chatId, { from: 'jeremy', text: message.text, tg: message.message_id });
   return new Response('ok');

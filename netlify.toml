@@ -1,3 +1,9 @@
 [build]
   publish = "."
   command = "echo Site statique pret"
+
+# Le site public (GitHub Pages) doit pouvoir lire la confirmation d'envoi du formulaire.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://couscousman1.github.io"

@@ -21,7 +21,7 @@ export default async (req) => {
 
   try {
     // Telegram d'abord : si l'alerte échoue, le client voit une erreur au lieu d'un message que personne ne lira.
-    const sent = await notify(`💬 ${name}${email ? ` (${email})` : ''}\n\n${text}\n\n↩️ Utilise « Répondre » sur ce message pour lui écrire.`);
+    const sent = await notify(`💬 ${name}${email ? ` (${email})` : ''}\n\n${text}\n\n↩️ Pour répondre : fais glisser ce message vers la gauche (ou appui long > Répondre), puis écris.`);
     await store().set(`tg/${sent.message_id}`, id);
     return json({ messages: publicView(await appendMessage(id, { from: 'client', text })) });
   } catch (err) {
